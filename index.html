@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>遊戲企劃作品集</title>
+<meta name="description" content="遊戲企劃作品集：用 AI 把規格做成可操作的模擬器與遊戲。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+/* 色彩：冷灰紙底、深藍墨字；一個琥珀色（投幣燈）當重點，只用在標記與分隔，不用在大段文字 */
+:root {
+  color-scheme: light;
+  --paper: #e9edf1; --card: #ffffff; --ink: #172235; --slate: #4d596d; --line: #c9d1db;
+  --amber: #e39b00; --amber-ink: #7d5200; --teal: #1d7069; --co: #2b4a7a;
+  --f-body: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --f-head: "Noto Serif TC", "Noto Sans TC", "Microsoft JhengHei", serif;
+  --gut: max(16px, env(safe-area-inset-left, 0px));
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.75; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: var(--gut); }
+
+/* 頂列 */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; }
+.brand { font-weight: 700; letter-spacing: .04em; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; }
+.top nav a { text-decoration: none; color: var(--slate); }
+.top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* 開場 */
+.hero { padding-block: 40px 28px; }
+h1 { font-family: var(--f-head); font-weight: 900; font-size: clamp(1.6rem, 6.9vw, 3.9rem); line-height: 1.22; margin: 0; letter-spacing: .01em; }
+.hero-sub { max-width: 40em; color: var(--slate); font-size: 1.06rem; margin: 22px 0 0; }
+.speed { display: grid; grid-template-columns: 1fr 1fr; margin: 32px 0 0; max-width: 760px; border-left: 6px solid var(--amber); background: var(--card); }
+.speed div { padding: 14px 20px; }
+.speed div + div { border-left: 1px solid var(--line); }
+.speed dt { font-size: .85rem; color: var(--slate); }
+.speed dd { margin: 2px 0 0; font-weight: 700; line-height: 1.5; }
+.speed .now dd { color: var(--ink); }
+.speed .was dd { color: var(--slate); font-weight: 500; }
+
+/* 四個作品入口 */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 36px 0 0; }
+.tile { position: relative; display: block; text-decoration: none; background: #0d1420; overflow: hidden; border-radius: 4px; aspect-ratio: 4 / 3; }
+.tile img { width: 100%; height: 100%; object-fit: cover; opacity: .92; transition: transform .35s ease, opacity .35s ease; }
+.tile:hover img, .tile:focus-visible img { transform: scale(1.04); opacity: 1; }
+.tile-txt { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; background: linear-gradient(transparent, rgba(8, 12, 20, .9)); color: #fff; display: flex; flex-direction: column; gap: 2px; }
+.tile-txt b { font-size: 1.05rem; line-height: 1.4; }
+
+.kind { display: inline-block; font-size: .78rem; font-weight: 700; padding: 1px 9px; border-radius: 3px; line-height: 1.7; width: fit-content; }
+.k-co { background: var(--co); color: #fff; }
+.k-pitch { background: var(--amber); color: #2a1b00; }
+.k-solo { background: var(--teal); color: #fff; }
+
+/* 案例 */
+.case { padding-block: 72px 8px; scroll-margin-top: 8px; }
+.case-head { max-width: 46em; }
+h2 { font-family: var(--f-head); font-weight: 900; font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.3; margin: 10px 0 0; }
+.case-lead { color: var(--slate); margin: 10px 0 0; font-size: 1.04rem; }
+.case-body { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 36px; margin-top: 28px; align-items: start; }
+.star { margin: 0; position: sticky; top: 20px; }
+.star dt { font-weight: 700; font-size: .9rem; color: var(--amber-ink); padding-top: 14px; border-top: 1px solid var(--line); }
+.star dt:first-child { border-top: 0; padding-top: 0; }
+.star dd { margin: 4px 0 14px; font-size: .96rem; }
+.shots { display: flex; flex-direction: column; gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.shot { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: #0d1420; cursor: zoom-in; }
+.zoom img { width: 100%; height: auto; }
+.grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid .zoom img { max-height: 520px; object-fit: cover; object-position: top; }
+.main .zoom img { max-height: min(78vh, 760px); width: auto; max-width: 100%; margin: 0 auto; }
+figcaption { padding: 9px 12px 11px; font-size: .9rem; color: var(--slate); line-height: 1.55; }
+.main figcaption { color: var(--ink); font-weight: 500; }
+
+/* 工作方式 */
+.ways { background: var(--ink); color: #e7ebf1; margin-top: 88px; padding-block: 64px; }
+.ways h2 { color: #fff; margin: 0; }
+.ways-lead { color: #aeb8c7; margin: 10px 0 0; max-width: 40em; }
+.ways ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.ways li { border-top: 3px solid var(--amber); padding-top: 14px; }
+.ways h3 { margin: 0; font-size: 1.12rem; color: #fff; }
+.ways p { margin: 6px 0 0; color: #c3ccd8; font-size: .96rem; }
+
+footer { padding-block: 28px 44px; color: var(--slate); font-size: .9rem; }
+footer p { margin: 4px 0; max-width: 48em; }
+
+/* 放大檢視 */
+dialog { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+dialog::backdrop { background: rgba(6, 10, 16, .92); }
+.lb { width: 100%; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.lb-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 16px 64px 0; }
+.lb-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.lb-bar { display: flex; justify-content: center; align-items: baseline; gap: 14px; color: #dfe5ee; padding: 12px 16px 18px; font-size: .95rem; text-align: center; }
+.lb-n { color: #8f9bad; font-size: .85rem; white-space: nowrap; }
+.lb-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 64px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 26px; cursor: pointer; }
+.lb-btn:hover { background: rgba(255, 255, 255, .22); }
+.lb-prev { left: 8px; } .lb-next { right: 8px; }
+.lb-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 22px; cursor: pointer; }
+
+@media (max-width: 960px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .star { position: static; }
+  .ways ul { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+@media (max-width: 600px) {
+  .top { flex-direction: column; align-items: flex-start; }
+  .speed { grid-template-columns: minmax(0, 1fr); }
+  .speed div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .grid, .grid.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .grid figcaption { font-size: .82rem; padding: 6px 8px 8px; }
+  .lb-stage { padding: 56px 8px 0; }
+  .lb-btn { top: auto; bottom: -4px; transform: none; height: 44px; }
+  .lb-bar { padding-inline: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">遊戲企劃作品集</span>
+    <nav aria-label="頁內導覽"><a href="#pusher">複合機台</a><a href="#platform">遠端遊玩平台</a><a href="#forge">鍛造大師</a><a href="#shmup">絕境孤航</a><a href="#ways">工作方式</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>不寫程式，<br>也能把規格做成能玩的東西。</h1>
+    <p class="hero-sub">十餘年遊戲企劃經驗，專精數值、機率與 RTP（返還率）。下面四個作品，都是我先寫好規格，再用 Claude Code、Codex 等 AI 工具親手做出來的：兩個是公司的街機專案，兩個是用 AI 做完整遊戲的提案與原型。</p>
+    <dl class="speed">
+      <div class="was"><dt>以往</dt><dd>光是算法驗證，視難度要 1～2 天到 1～2 週</dd></div>
+      <div class="now"><dt>現在</dt><dd>一款新玩法約 3～4 天，交出規格書＋可操作模擬器</dd></div>
+    </dl>
+    <nav class="tiles" aria-label="作品"><a class="tile" href="#pusher"><img src="img/pusher-01.webp" alt="" width="1552" height="1800"><span class="tile-txt"><span class="kind k-co">公司專案</span><b>捕魚 × 實體推幣複合機台</b></span></a><a class="tile" href="#platform"><img src="img/platform-01.webp" alt="" width="1600" height="900"><span class="tile-txt"><span class="kind k-co">公司專案</span><b>街機遠端遊玩平台</b></span></a><a class="tile" href="#forge"><img src="img/forge-01.webp" alt="" width="1080" height="1920"><span class="tile-txt"><span class="kind k-pitch">提案作品</span><b>鍛造大師</b></span></a><a class="tile" href="#shmup"><img src="img/shmup-tile.webp" alt="" width="800" height="600"><span class="tile-txt"><span class="kind k-solo">個人原型</span><b>絕境孤航</b></span></a></nav>
+  </section>
+
+  <section class="case" id="pusher" aria-labelledby="pusher-t"><header class="case-head"><span class="kind k-co">公司專案</span><h2 id="pusher-t">捕魚 × 實體推幣複合機台</h2><p class="case-lead">實體推幣機結合螢幕捕魚玩法的複合街機。規格書、整機模擬器、算法驗算工具一起交付。</p></header><div class="case-body"><dl class="star"><dt>問題</dt><dd>新玩法同時牽涉實體機構（推盤、球盤、摩天輪）和螢幕裡的捕魚遊戲，算法複雜。光靠紙上計算很難確認 RTP（返還率）和帳目對不對，驗證一次要一兩天到一兩週。</dd><dt>做法</dt><dd>用 Claude Code、Codex 把規格直接做成整機模擬器：3D 機台、開機自檢、後台查帳，還能一鍵快速跑十萬發驗算 RTP。規格書改成網頁版，附泳道流程圖、硬體角色圖和參數表。</dd><dt>成效</dt><dd>一款新玩法約 3～4 天交出規格書＋可操作模擬器，主管和程式開工前就能實際操作、提早發現問題。</dd><dt>角色</dt><dd>算法設計、規格撰寫、AI 協作實作與驗收。</dd></dl><div class="shots"><figure class="shot main"><button type="button" class="zoom" data-src="img/pusher-01.webp" data-cap="整機模擬器：3D 機台正面，螢幕裡正在打怪"><img src="img/pusher-01.webp" alt="整機模擬器：3D 機台正面，螢幕裡正在打怪" width="1552" height="1800" loading="lazy"></button><figcaption>整機模擬器：3D 機台正面，螢幕裡正在打怪</figcaption></figure><div class="grid c2"><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-02.webp" data-cap="換個角度看：推盤、摩天輪、左右門板都是立體的"><img src="img/pusher-02.webp" alt="換個角度看：推盤、摩天輪、左右門板都是立體的" width="1600" height="1720" loading="lazy"></button><figcaption>換個角度看：推盤、摩天輪、左右門板都是立體的</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-03.webp" data-cap="遊戲畫面：特殊武器發動"><img src="img/pusher-03.webp" alt="遊戲畫面：特殊武器發動" width="1600" height="900" loading="lazy"></button><figcaption>遊戲畫面：特殊武器發動</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-04.webp" data-cap="打倒 BOSS：大獎斗倒出、報獎"><img src="img/pusher-04.webp" alt="打倒 BOSS：大獎斗倒出、報獎" width="1600" height="900" loading="lazy"></button><figcaption>打倒 BOSS：大獎斗倒出、報獎</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-05.webp" data-cap="開機自檢：推盤、球盤、摩天輪逐項回報"><img src="img/pusher-05.webp" alt="開機自檢：推盤、球盤、摩天輪逐項回報" width="1600" height="900" loading="lazy"></button><figcaption>開機自檢：推盤、球盤、摩天輪逐項回報</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-06.webp" data-cap="機台後台：查帳頁"><img src="img/pusher-06.webp" alt="機台後台：查帳頁" width="1600" height="900" loading="lazy"></button><figcaption>機台後台：查帳頁</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-07.webp" data-cap="算法驗算：快速跑十萬發，看各玩法觸發次數與 RTP 占比"><img src="img/pusher-07.webp" alt="算法驗算：快速跑十萬發，看各玩法觸發次數與 RTP 占比" width="758" height="1632" loading="lazy"></button><figcaption>算法驗算：快速跑十萬發，看各玩法觸發次數與 RTP 占比</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-08.webp" data-cap="BOSS 大獎計算機：三種押注的模擬結果與分布圖"><img src="img/pusher-08.webp" alt="BOSS 大獎計算機：三種押注的模擬結果與分布圖" width="1600" height="900" loading="lazy"></button><figcaption>BOSS 大獎計算機：三種押注的模擬結果與分布圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-09.webp" data-cap="網頁版規格書：摘要與章節目錄"><img src="img/pusher-09.webp" alt="網頁版規格書：摘要與章節目錄" width="1600" height="900" loading="lazy"></button><figcaption>網頁版規格書：摘要與章節目錄</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-10.webp" data-cap="規格書：機台總流程泳道圖"><img src="img/pusher-10.webp" alt="規格書：機台總流程泳道圖" width="1600" height="900" loading="lazy"></button><figcaption>規格書：機台總流程泳道圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-11.webp" data-cap="規格書：硬體定義與系統角色圖"><img src="img/pusher-11.webp" alt="規格書：硬體定義與系統角色圖" width="1600" height="900" loading="lazy"></button><figcaption>規格書：硬體定義與系統角色圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-12.webp" data-cap="規格書：參數表"><img src="img/pusher-12.webp" alt="規格書：參數表" width="1600" height="900" loading="lazy"></button><figcaption>規格書：參數表</figcaption></figure></div></div></div></section><section class="case" id="platform" aria-labelledby="platform-t"><header class="case-head"><span class="kind k-co">公司專案</span><h2 id="platform-t">街機遠端遊玩平台</h2><p class="case-lead">玩家用手機遠端玩店裡的實體機台。四種角色同一個畫面連動的互動規格模擬器，加上網頁版規格書。</p></header><div class="case-body"><dl class="star"><dt>問題</dt><dd>平台牽涉玩家、店面機台、店員、多層級營運帳號和公司後台。逐頁簡報式的規格書難讀，各方對流程的理解容易不一致。</dd><dt>做法</dt><dd>用 AI 協作做出可以同時操作多種角色的模擬器：玩家手機、店面機台、店員手機、公司後台在同一個畫面連動，含時間快轉、帳務與分潤報表。規格書改成網頁版，用 GitHub 管理版本。</dd><dt>成效</dt><dd>主管和程式直接操作模擬器討論規格，分階段定案，規格書與模擬器同步更新。</dd><dt>角色</dt><dd>系統架構、權限與帳務規劃、AI 協作實作。</dd></dl><div class="shots"><figure class="shot main"><button type="button" class="zoom" data-src="img/platform-01.webp" data-cap="四種角色同一個畫面：玩家手機、店面機台、店員手機"><img src="img/platform-01.webp" alt="四種角色同一個畫面：玩家手機、店面機台、店員手機" width="1600" height="900" loading="lazy"></button><figcaption>四種角色同一個畫面：玩家手機、店面機台、店員手機</figcaption></figure><div class="grid c2"><figure class="shot"><button type="button" class="zoom" data-src="img/platform-02.webp" data-cap="玩家掃碼註冊後，手機進入遊戲大廳"><img src="img/platform-02.webp" alt="玩家掃碼註冊後，手機進入遊戲大廳" width="1600" height="900" loading="lazy"></button><figcaption>玩家掃碼註冊後，手機進入遊戲大廳</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-03.webp" data-cap="店面機台開分後進入遊戲"><img src="img/platform-03.webp" alt="店面機台開分後進入遊戲" width="1600" height="900" loading="lazy"></button><figcaption>店面機台開分後進入遊戲</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-04.webp" data-cap="彩金觸發：機台上的小遊戲"><img src="img/platform-04.webp" alt="彩金觸發：機台上的小遊戲" width="1600" height="900" loading="lazy"></button><figcaption>彩金觸發：機台上的小遊戲</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-05.webp" data-cap="公司後台：遊戲報表"><img src="img/platform-05.webp" alt="公司後台：遊戲報表" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：遊戲報表</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-06.webp" data-cap="公司後台：代理帳號設定"><img src="img/platform-06.webp" alt="公司後台：代理帳號設定" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：代理帳號設定</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-07.webp" data-cap="公司後台：代理權限"><img src="img/platform-07.webp" alt="公司後台：代理權限" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：代理權限</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-08.webp" data-cap="公司後台：機台清單"><img src="img/platform-08.webp" alt="公司後台：機台清單" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：機台清單</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-09.webp" data-cap="網頁版規格書：功能總表（功能編號、期別、狀態）"><img src="img/platform-09.webp" alt="網頁版規格書：功能總表（功能編號、期別、狀態）" width="1600" height="1000" loading="lazy"></button><figcaption>網頁版規格書：功能總表（功能編號、期別、狀態）</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-10.webp" data-cap="規格書：帳號架構與權限"><img src="img/platform-10.webp" alt="規格書：帳號架構與權限" width="1600" height="1000" loading="lazy"></button><figcaption>規格書：帳號架構與權限</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-11.webp" data-cap="規格書：註冊與登入泳道流程"><img src="img/platform-11.webp" alt="規格書：註冊與登入泳道流程" width="1600" height="1000" loading="lazy"></button><figcaption>規格書：註冊與登入泳道流程</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-12.webp" data-cap="規格書：視訊串流概念與帳務流程"><img src="img/platform-12.webp" alt="規格書：視訊串流概念與帳務流程" width="1600" height="1000" loading="lazy"></button><figcaption>規格書：視訊串流概念與帳務流程</figcaption></figure></div></div></div></section><section class="case" id="forge" aria-labelledby="forge-t"><header class="case-head"><span class="kind k-pitch">提案作品</span><h2 id="forge-t">鍛造大師</h2><p class="case-lead">街機提案：接委託、用砂輪磨劍、在鐵砧上敲等級、交貨給客人。企劃、美術、音樂到程式都用 AI 協作，做成一款完整可玩的遊戲。</p></header><div class="case-body"><dl class="star"><dt>問題</dt><dd>提案如果只有企劃書，很難讓人感受到好不好玩。新機台的手感、節奏和獎勵，要實際玩過才知道。</dd><dt>做法</dt><dd>從手感原型開始，幾乎每天迭代一版。角色立繪、材質和音樂音效用 AI 生成；加入客人圖鑑、小故事、神兵榜，並用程式自動代打驗證數值。</dd><dt>成效</dt><dd>約九天從 v0.1 做到 v0.30，完成可以從頭玩到尾的提案版本與導覽影片。</dd><dt>角色</dt><dd>玩法與數值設計、角色與台詞、美術方向、AI 協作實作。</dd></dl><div class="shots"><figure class="shot main"><button type="button" class="zoom" data-src="img/forge-01.webp" data-cap="接單：精靈女王要一把「細細的、像月光一樣」的刺劍"><img src="img/forge-01.webp" alt="接單：精靈女王要一把「細細的、像月光一樣」的刺劍" width="1080" height="1920" loading="lazy"></button><figcaption>接單：精靈女王要一把「細細的、像月光一樣」的刺劍</figcaption></figure><div class="grid c3"><figure class="shot"><button type="button" class="zoom" data-src="img/forge-02.webp" data-cap="選委託：普通、高級、頂級三種價位"><img src="img/forge-02.webp" alt="選委託：普通、高級、頂級三種價位" width="1080" height="1920" loading="lazy"></button><figcaption>選委託：普通、高級、頂級三種價位</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-03.webp" data-cap="磨劍：照客人指定的造型，用砂輪把鐵坯磨出劍形"><img src="img/forge-03.webp" alt="磨劍：照客人指定的造型，用砂輪把鐵坯磨出劍形" width="1080" height="1920" loading="lazy"></button><figcaption>磨劍：照客人指定的造型，用砂輪把鐵坯磨出劍形</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-04.webp" data-cap="鐵砧強化：每敲一錘決定成敗，等級越高價值越高"><img src="img/forge-04.webp" alt="鐵砧強化：每敲一錘決定成敗，等級越高價值越高" width="1080" height="1920" loading="lazy"></button><figcaption>鐵砧強化：每敲一錘決定成敗，等級越高價值越高</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-05.webp" data-cap="交貨：客人依成品評價，給出星等與成交價"><img src="img/forge-05.webp" alt="交貨：客人依成品評價，給出星等與成交價" width="1080" height="1920" loading="lazy"></button><figcaption>交貨：客人依成品評價，給出星等與成交價</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-06.webp" data-cap="客人圖鑑：每位客人都有自己的委託台詞與反應"><img src="img/forge-06.webp" alt="客人圖鑑：每位客人都有自己的委託台詞與反應" width="1080" height="1920" loading="lazy"></button><figcaption>客人圖鑑：每位客人都有自己的委託台詞與反應</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-07.webp" data-cap="客人大圖與小故事：九尾狐"><img src="img/forge-07.webp" alt="客人大圖與小故事：九尾狐" width="1080" height="1920" loading="lazy"></button><figcaption>客人大圖與小故事：九尾狐</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-08.webp" data-cap="材質圖鑑：每種材質有自己的來歷與花紋"><img src="img/forge-08.webp" alt="材質圖鑑：每種材質有自己的來歷與花紋" width="1080" height="1920" loading="lazy"></button><figcaption>材質圖鑑：每種材質有自己的來歷與花紋</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-09.webp" data-cap="神兵榜：記錄打出來的最高等級武器"><img src="img/forge-09.webp" alt="神兵榜：記錄打出來的最高等級武器" width="1080" height="1920" loading="lazy"></button><figcaption>神兵榜：記錄打出來的最高等級武器</figcaption></figure></div></div></div></section><section class="case" id="shmup" aria-labelledby="shmup-t"><header class="case-head"><span class="kind k-solo">個人原型</span><h2 id="shmup-t">絕境孤航</h2><p class="case-lead">縱向捲軸射擊遊戲：五關五隻 BOSS、彈幕、劇情與副官對話。從概念圖到可以從頭玩到尾，一個人用 AI 協作完成。</p></header><div class="case-body"><dl class="star"><dt>問題</dt><dd>想驗證：不寫程式的企劃，能不能靠 AI 把一個射擊遊戲做到有完整關卡、BOSS 和劇情的程度。</dd><dt>做法</dt><dd>先用 AI 概念圖定出五隻 BOSS 的造型與世界觀，再拆成遊戲用的零件圖。彈幕、關卡節奏邊玩邊調；劇情用自己做的劇情編輯器改完直接匯入遊戲。</dd><dt>成效</dt><dd>一週內迭代 80 多次（v0.0.1 → v0.4.59），五關都能從頭玩到尾。</dd><dt>角色</dt><dd>關卡與 BOSS 設計、世界觀與台詞、美術方向、AI 協作實作。</dd></dl><div class="shots"><figure class="shot main"><button type="button" class="zoom" data-src="img/shmup-01.webp" data-cap="BOSS 概念圖：先用 AI 定出五隻 BOSS 的造型"><img src="img/shmup-01.webp" alt="BOSS 概念圖：先用 AI 定出五隻 BOSS 的造型" width="1600" height="469" loading="lazy"></button><figcaption>BOSS 概念圖：先用 AI 定出五隻 BOSS 的造型</figcaption></figure><div class="grid c2"><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-02.webp" data-cap="做進遊戲後的五隻 BOSS 與稱號"><img src="img/shmup-02.webp" alt="做進遊戲後的五隻 BOSS 與稱號" width="1600" height="469" loading="lazy"></button><figcaption>做進遊戲後的五隻 BOSS 與稱號</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-03.webp" data-cap="標題畫面與難度選擇"><img src="img/shmup-03.webp" alt="標題畫面與難度選擇" width="1600" height="900" loading="lazy"></button><figcaption>標題畫面與難度選擇</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-04.webp" data-cap="道中：編隊敵機與彈幕"><img src="img/shmup-04.webp" alt="道中：編隊敵機與彈幕" width="1600" height="900" loading="lazy"></button><figcaption>道中：編隊敵機與彈幕</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-05.webp" data-cap="劇情對話：副官立繪"><img src="img/shmup-05.webp" alt="劇情對話：副官立繪" width="1600" height="900" loading="lazy"></button><figcaption>劇情對話：副官立繪</figcaption></figure></div></div></div></section>
+</div>
+
+<section class="ways" id="ways" aria-labelledby="ways-t">
+  <div class="wrap">
+    <h2 id="ways-t">我怎麼用 AI 工作</h2>
+    <p class="ways-lead">AI 時代企劃最該練的不是寫程式，而是把需求說清楚、把規則想透徹。</p>
+    <ul><li><h3>規格先行</h3><p>規格書做成網頁版、用 GitHub 管理版本。程式、美術、主管看的是同一份，改了哪裡一查就知道。</p></li><li><h3>模擬器驗證</h3><p>規格寫完就做成能操作的模擬器，大量模擬驗算 RTP 和帳目，開工前先把問題找出來。</p></li><li><h3>多 AI 分工</h3><p>實作交給 Claude Code、Codex；概念圖、角色圖、音樂音效交給生圖和生成音樂的工具；我負責把需求說清楚、把規則想透。</p></li></ul>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>公司專案的畫面中，部分數字、參數與名稱經過模糊處理，避免被直接照抄；版面、欄位與流程都保留原樣。</p>
+  <p>聯絡請透過 104 履歷。</p>
+</footer>
+
+<dialog id="lb" aria-label="放大檢視">
+  <div class="lb">
+    <div class="lb-stage">
+      <img id="lb-img" alt="">
+      <button type="button" class="lb-btn lb-prev" aria-label="上一張">‹</button>
+      <button type="button" class="lb-btn lb-next" aria-label="下一張">›</button>
+      <button type="button" class="lb-x" aria-label="關閉">×</button>
+    </div>
+    <p class="lb-bar"><span id="lb-cap"></span><span class="lb-n" id="lb-n"></span></p>
+  </div>
+</dialog>
+<script>
+(() => {
+  const lb = document.getElementById('lb'), im = document.getElementById('lb-img'),
+        cap = document.getElementById('lb-cap'), num = document.getElementById('lb-n');
+  let list = [], at = 0;
+  const show = i => {
+    at = (i + list.length) % list.length;
+    const b = list[at];
+    im.src = b.dataset.src; im.alt = b.dataset.cap; cap.textContent = b.dataset.cap;
+    num.textContent = (at + 1) + ' / ' + list.length;
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.zoom');
+    if (b) { list = [...b.closest('.case').querySelectorAll('.zoom')]; show(list.indexOf(b)); lb.showModal(); return; }
+    if (!lb.open) return;
+    if (e.target.closest('.lb-prev')) show(at - 1);
+    else if (e.target.closest('.lb-next')) show(at + 1);
+    else if (e.target.closest('.lb-x') || e.target === lb || e.target.classList.contains('lb-stage')) lb.close();
+  });
+  document.addEventListener('keydown', e => {
+    if (!lb.open) return;
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+})();
+</script>
+</body>
+</html>
