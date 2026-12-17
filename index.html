@@ -5,195 +5,463 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="referrer" content="no-referrer">
-<title>遊戲企劃作品集</title>
-<meta name="description" content="遊戲企劃作品集：用 AI 把規格做成可操作的模擬器與遊戲。">
+<title>林煌耆｜遊戲企劃作品與經歷</title>
+<meta name="description" content="林煌耆的遊戲企劃作品與經歷：十年，把規格變成上線的產品。">
+<script>document.documentElement.className = 'js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>
-/* 色彩：冷灰紙底、深藍墨字；一個琥珀色（投幣燈）當重點，只用在標記與分隔，不用在大段文字 */
+/* 版面：左邊側欄是總覽（公司與作品，新到舊），中間一次只放一頁，細節開在右側蓋板。
+   原則：中間每頁不超過兩個畫面高；放不下就拆成側欄的另一頁，或收進右側蓋板。
+   色彩：冷灰紙底、深藍墨字；琥珀色（投幣燈）只當重點標記。螢幕截圖一律放在深色機台框裡。 */
 :root {
   color-scheme: light;
   --paper: #e9edf1; --card: #ffffff; --ink: #172235; --slate: #4d596d; --line: #c9d1db;
-  --amber: #e39b00; --amber-ink: #7d5200; --teal: #1d7069; --co: #2b4a7a;
+  --amber: #e39b00; --amber-ink: #7d5200; --bezel: #0d1420; --hover: #dbe2ea;
   --f-body: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   --f-head: "Noto Serif TC", "Noto Sans TC", "Microsoft JhengHei", serif;
-  --gut: max(16px, env(safe-area-inset-left, 0px));
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.75; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
+button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
-.wrap { max-width: 1200px; margin: 0 auto; padding-inline: var(--gut); }
+[hidden] { display: none !important; }
+.print-only { display: none; }
 
-/* 頂列 */
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; }
-.brand { font-weight: 700; letter-spacing: .04em; }
-.top nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; }
-.top nav a { text-decoration: none; color: var(--slate); }
-.top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.shell { display: grid; grid-template-columns: 292px minmax(0, 1fr); min-height: 100vh; }
 
-/* 開場 */
-.hero { padding-block: 40px 28px; }
-h1 { font-family: var(--f-head); font-weight: 900; font-size: clamp(1.6rem, 6.9vw, 3.9rem); line-height: 1.22; margin: 0; letter-spacing: .01em; }
-.hero-sub { max-width: 40em; color: var(--slate); font-size: 1.06rem; margin: 22px 0 0; }
-.speed { display: grid; grid-template-columns: 1fr 1fr; margin: 32px 0 0; max-width: 760px; border-left: 6px solid var(--amber); background: var(--card); }
-.speed div { padding: 14px 20px; }
-.speed div + div { border-left: 1px solid var(--line); }
-.speed dt { font-size: .85rem; color: var(--slate); }
-.speed dd { margin: 2px 0 0; font-weight: 700; line-height: 1.5; }
-.speed .now dd { color: var(--ink); }
-.speed .was dd { color: var(--slate); font-weight: 500; }
+/* 左：側欄 */
+.side { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; padding: 14px 12px 12px; border-right: 1px solid var(--line); font-size: .84rem; line-height: 1.36; }
+.side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 8px 8px; }
+.brand { font-family: var(--f-head); font-weight: 900; font-size: 1.3rem; letter-spacing: .05em; line-height: 1.3; text-decoration: none; }
+.brand small { display: block; font-family: var(--f-body); font-weight: 500; font-size: .76rem; letter-spacing: 0; color: var(--slate); }
+.nav-toggle { display: none; }
+.side-body { display: flex; flex-direction: column; flex: 1; }
+.side nav a { display: block; text-decoration: none; border-radius: 4px; }
+.side nav a:hover, .n-tog:hover { background: var(--hover); }
+/* 第一層：區塊入口（作品總覽、經歷、我怎麼用 AI 工作、提案與個人原型），字最大 */
+.n-block + .n-block { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); }
+.side nav a.n-l1, .n-sec { padding: 5px 8px; font-family: var(--f-body); font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.n-sec { margin: 0; display: flex; align-items: baseline; gap: 8px; padding-bottom: 3px; }
+.n-sec small { font-size: .72rem; font-weight: 400; color: var(--slate); }
+/* 第二層：公司，縮排在「經歷」底下，左邊一條線表示同一組 */
+.n-cos { margin: 0 0 0 14px; padding-left: 4px; border-left: 2px solid var(--line); }
+.n-row { display: grid; grid-template-columns: minmax(0, 1fr) 24px; border-radius: 4px; }
+.side nav a.n-co { padding: 3px 4px 3px 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; align-items: baseline; }
+.n-co b { font-size: .86rem; font-weight: 700; }
+.n-when { font-size: .7rem; color: var(--slate); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.n-role, .n-hi { padding-left: 10px; }  /* 小字比公司名再縮一點 */
+.n-role { grid-column: 1 / -1; font-size: .74rem; color: var(--slate); }
+.n-hi { grid-column: 1 / -1; font-size: .74rem; font-weight: 500; color: var(--amber-ink); }
+/* 展開鈕：> 是收合、V 是展開；由讀者自己開關，換頁不會幫他收起來 */
+.n-tog { border: 0; background: none; padding: 0; cursor: pointer; border-radius: 4px; display: grid; place-items: center; color: var(--slate); }
+.n-chev { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateX(-2px) rotate(-45deg); }
+.n-tog[aria-expanded="true"] .n-chev { transform: translateY(-2px) rotate(45deg); }
+html:not(.js) .n-tog { display: none; }
+/* 第三層：作品，再縮一格、字再小一級 */
+.n-works { list-style: none; margin: 1px 0 5px 18px; padding: 0 0 0 4px; border-left: 2px solid var(--line); }
+.side nav a.n-work { padding: 2px 8px; font-size: .8rem; color: var(--slate); }
+html.js .n-grp:not(.is-open) > .n-works { display: none; }
+html.js .n-grp.is-open .n-hi { display: none; }
+.side nav a.open { box-shadow: inset 4px 0 0 var(--amber); }
+.side nav a.here, .side nav a.here:hover { background: var(--ink); color: #fff; box-shadow: inset 4px 0 0 var(--amber); }
+.n-row:has(a.here) { background: var(--ink); }
+.n-row:has(a.here) .n-tog { color: #c3ccd8; }
+.n-row:has(a.here) .n-tog:hover { background: #2a3850; }
+.side nav a.here .n-when, .side nav a.here .n-role { color: #c3ccd8; }
+.side nav a.here .n-hi { color: #f3cf7a; }
+.side-foot { margin: auto 0 0; padding: 10px 8px 0; font-size: .76rem; color: var(--slate); }
 
-/* 四個作品入口 */
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 36px 0 0; }
-.tile { position: relative; display: block; text-decoration: none; background: #0d1420; overflow: hidden; border-radius: 4px; aspect-ratio: 4 / 3; }
-.tile img { width: 100%; height: 100%; object-fit: cover; opacity: .92; transition: transform .35s ease, opacity .35s ease; }
-.tile:hover img, .tile:focus-visible img { transform: scale(1.04); opacity: 1; }
-.tile-txt { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; background: linear-gradient(transparent, rgba(8, 12, 20, .9)); color: #fff; display: flex; flex-direction: column; gap: 2px; }
-.tile-txt b { font-size: 1.05rem; line-height: 1.4; }
+/* 中：一次一頁 */
+main { min-width: 0; width: 100%; max-width: 1180px; justify-self: center; padding: 30px 44px 64px; }
+html.js .view:not(.on) { display: none; }
+.crumb { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0 0 6px; font-size: .86rem; font-weight: 700; color: var(--amber-ink); }
+.crumb a { text-underline-offset: 4px; }
+h1 { font-family: var(--f-head); font-weight: 900; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.25; margin: 0; letter-spacing: .01em; }
+.pg-lead { max-width: 44em; color: var(--slate); font-size: 1.04rem; margin: 8px 0 0; }
+h2.sub { font-family: var(--f-head); font-weight: 900; font-size: 1.25rem; line-height: 1.3; margin: 30px 0 12px; display: flex; align-items: baseline; gap: 12px; }
+h2.sub small { font-family: var(--f-body); font-weight: 400; font-size: .84rem; color: var(--slate); }
 
-.kind { display: inline-block; font-size: .78rem; font-weight: 700; padding: 1px 9px; border-radius: 3px; line-height: 1.7; width: fit-content; }
-.k-co { background: var(--co); color: #fff; }
-.k-pitch { background: var(--amber); color: #2a1b00; }
-.k-solo { background: var(--teal); color: #fff; }
+/* 首頁第一屏 */
+.who { margin: 0 0 8px; font-weight: 700; color: var(--slate); }
+.hero h1 { font-size: clamp(1.9rem, 3.7vw, 3.1rem); line-height: 1.2; }
+.hero-sub { max-width: 38em; color: var(--slate); font-size: 1.05rem; margin: 10px 0 0; }
 
-/* 案例 */
-.case { padding-block: 72px 8px; scroll-margin-top: 8px; }
-.case-head { max-width: 46em; }
-h2 { font-family: var(--f-head); font-weight: 900; font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.3; margin: 10px 0 0; }
-.case-lead { color: var(--slate); margin: 10px 0 0; font-size: 1.04rem; }
-.case-body { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 36px; margin-top: 28px; align-items: start; }
-.star { margin: 0; position: sticky; top: 20px; }
-.star dt { font-weight: 700; font-size: .9rem; color: var(--amber-ink); padding-top: 14px; border-top: 1px solid var(--line); }
-.star dt:first-child { border-top: 0; padding-top: 0; }
-.star dd { margin: 4px 0 14px; font-size: .96rem; }
-.shots { display: flex; flex-direction: column; gap: 18px; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+/* 三個代表作：像並排的三台機台，上面是螢幕，下面是銘牌 */
+.flag { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.cab { display: flex; flex-direction: column; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.cab-screen { background: var(--bezel); padding: 8px; }
+.cab-screen img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 2px; transition: transform .35s ease; }
+.cab:hover .cab-screen img, .cab:focus-visible .cab-screen img { transform: scale(1.03); }
+.cab-plate { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 16px; border-top: 4px solid var(--amber); }
+.cab-plate b { font-family: var(--f-head); font-weight: 900; font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.35; }
+.spec { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 12px; font-size: .88rem; line-height: 1.65; }
+.spec dt { color: var(--amber-ink); font-weight: 700; }
+.spec dd { margin: 0; color: var(--slate); }
+.cab-more { margin-top: auto; font-size: .88rem; text-decoration: underline; text-underline-offset: 4px; }
+
+/* 作品卡：一張圖，下面簡短說明。整張可點，進那個作品的頁面 */
+.wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.card { display: flex; flex-direction: column; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.thumb { background: var(--bezel); aspect-ratio: 16 / 10; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .35s ease; }
+.card:hover .thumb img, .card:focus-visible .thumb img { transform: scale(1.04); }
+.c-txt { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 13px; }
+.c-meta { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: .8rem; font-weight: 700; color: var(--amber-ink); }
+.c-name { font-weight: 700; font-size: 1.04rem; line-height: 1.4; }
+.c-line { font-size: .88rem; color: var(--slate); line-height: 1.55; }
+.card:hover .c-name { text-decoration: underline; text-underline-offset: 4px; }
+.note { margin: 26px 0 0; font-size: .84rem; color: var(--slate); max-width: 52em; }
+
+/* 公司頁：工作內容（履歷寫法），兩欄短條 */
+.duty { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; }
+.duty div { padding: 10px 0 11px; border-top: 1px solid var(--line); }
+.duty dt { font-weight: 700; font-size: .9rem; color: var(--amber-ink); }
+.duty dd { margin: 2px 0 0; font-size: .95rem; line-height: 1.65; }
+
+/* 流程圖：純 CSS 方塊加箭頭。灰頂＝起點，深藍頂＝過程，琥珀頂＝結果 */
+.flow { display: grid; align-items: stretch; gap: 0 6px; margin-top: 20px; }
+.flow.f3 { grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1.45fr) 18px minmax(0, 1fr); }
+.flow.f6 { grid-template-columns: repeat(5, minmax(0, 1fr) 18px) minmax(0, 1fr); }
+.step { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--ink); border-radius: 4px; padding: 10px 14px 12px; }
+.step.s-in { border-top-color: #8793a6; }
+.step.s-out { border-top-color: var(--amber); }
+.step b { display: block; font-size: .9rem; color: var(--amber-ink); }
+.step p { margin: 3px 0 0; font-size: .95rem; line-height: 1.65; }
+.f6 .step p { font-size: .88rem; line-height: 1.55; }
+.arr { align-self: center; justify-self: center; width: 0; height: 0; border-block: 8px solid transparent; border-left: 11px solid var(--ink); }
+.loop { grid-column: 3 / 10; position: relative; margin: 8px 24px 0; padding: 20px 0 0; text-align: center; font-size: .88rem; color: var(--slate); }
+.loop::before { content: ""; position: absolute; inset: 0 0 auto; height: 14px; border: 2px solid var(--amber); border-top: 0; }
+.loop::after { content: ""; position: absolute; left: -6px; top: -9px; border-inline: 7px solid transparent; border-bottom: 10px solid var(--amber); }
+.role { margin: 12px 0 18px; font-size: .95rem; color: var(--slate); }
+.role b { margin-right: 12px; font-size: .9rem; color: var(--amber-ink); }
 .shot { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-.zoom { display: block; width: 100%; padding: 0; border: 0; background: #0d1420; cursor: zoom-in; }
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: var(--bezel); cursor: zoom-in; }
+.zoom.lite { background: #fff; }
 .zoom img { width: 100%; height: auto; }
-.grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grid .zoom img { max-height: 520px; object-fit: cover; object-position: top; }
-.main .zoom img { max-height: min(78vh, 760px); width: auto; max-width: 100%; margin: 0 auto; }
-figcaption { padding: 9px 12px 11px; font-size: .9rem; color: var(--slate); line-height: 1.55; }
+.main .zoom img { width: auto; max-width: 100%; max-height: 440px; margin: 0 auto; }
+figcaption { padding: 8px 12px 10px; font-size: .9rem; color: var(--slate); line-height: 1.55; }
 .main figcaption { color: var(--ink); font-weight: 500; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); gap: 12px; }
+.thumbs .zoom img { aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
+.thumbs figcaption { padding: 6px 8px 0; margin-bottom: 8px; font-size: .78rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.thumbs.big { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 780px; gap: 16px; }
+.thumbs.big .zoom img { aspect-ratio: 4 / 3; }
+.thumbs.big figcaption { display: block; font-size: .88rem; }
+
+/* 名詞：點了在右側蓋板說明 */
+.term { padding: 0; border: 0; background: none; cursor: help; text-decoration: underline dotted var(--amber-ink); text-underline-offset: 4px; }
+.term:hover { background: #f6e7c4; }
 
 /* 工作方式 */
-.ways { background: var(--ink); color: #e7ebf1; margin-top: 88px; padding-block: 64px; }
-.ways h2 { color: #fff; margin: 0; }
-.ways-lead { color: #aeb8c7; margin: 10px 0 0; max-width: 40em; }
-.ways ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.ways li { border-top: 3px solid var(--amber); padding-top: 14px; }
-.ways h3 { margin: 0; font-size: 1.12rem; color: #fff; }
-.ways p { margin: 6px 0 0; color: #c3ccd8; font-size: .96rem; }
+.ways { background: var(--ink); color: #e7ebf1; border-radius: 6px; padding: 24px 30px 28px; margin-top: 22px; }
+.ways ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.ways li { border-top: 3px solid var(--amber); padding-top: 10px; }
+.ways h3 { margin: 0; font-size: 1.1rem; color: #fff; }
+.ways p { margin: 6px 0 0; color: #c3ccd8; font-size: .95rem; }
 
-footer { padding-block: 28px 44px; color: var(--slate); font-size: .9rem; }
-footer p { margin: 4px 0; max-width: 48em; }
+/* 上一頁、下一頁 */
+.pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pager a { max-width: 48%; text-decoration: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); font-weight: 700; font-size: .94rem; line-height: 1.45; }
+.pager a:hover { border-color: var(--ink); }
+.pager small { display: block; font-size: .76rem; font-weight: 400; color: var(--slate); }
+.pager .next { margin-left: auto; text-align: right; }
 
-/* 放大檢視 */
-dialog { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
-dialog::backdrop { background: rgba(6, 10, 16, .92); }
-.lb { width: 100%; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.lb-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 16px 64px 0; }
-.lb-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
-.lb-bar { display: flex; justify-content: center; align-items: baseline; gap: 14px; color: #dfe5ee; padding: 12px 16px 18px; font-size: .95rem; text-align: center; }
-.lb-n { color: #8f9bad; font-size: .85rem; white-space: nowrap; }
-.lb-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 64px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 26px; cursor: pointer; }
-.lb-btn:hover { background: rgba(255, 255, 255, .22); }
-.lb-prev { left: 8px; } .lb-next { right: 8px; }
-.lb-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 22px; cursor: pointer; }
+/* 經歷表：只在列印與轉 PDF 時出現（螢幕上由側欄負責） */
+.career { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--card); border: 1px solid var(--line); font-size: .92rem; }
+.career th, .career td { padding: 8px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.career thead th { border-top: 0; font-size: .82rem; font-weight: 500; color: var(--slate); }
+.career .when { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--slate); }
+.career .co { font-weight: 700; white-space: nowrap; }
+.career .role { color: var(--slate); }
 
-@media (max-width: 960px) {
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .case-body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .star { position: static; }
-  .ways ul { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+/* 右：細節蓋板（圖片放大、名詞說明） */
+.shade { position: fixed; inset: 0; z-index: 20; background: rgba(6, 10, 16, .5); }
+.pane { position: fixed; top: 0; right: 0; bottom: 0; z-index: 21; width: min(460px, 100vw); display: flex; flex-direction: column; background: var(--card); border-left: 1px solid var(--line); box-shadow: -14px 0 34px rgba(6, 10, 16, .3); animation: pane-in .16s ease-out; }
+.pane.wide { width: min(1120px, 100vw); }
+@keyframes pane-in { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+.pane-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); }
+.pane-bar h2 { flex: 1; min-width: 0; margin: 0; font-family: var(--f-body); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.pane-n { font-size: .84rem; color: var(--slate); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pane-btn { flex: none; min-width: 40px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); cursor: pointer; font-size: 1.15rem; line-height: 1; }
+.pane-btn:hover { border-color: var(--ink); }
+.pane-x { font-size: .9rem; }
+.pane-body { flex: 1; min-height: 0; overflow: auto; padding: 18px 20px 28px; }
+.pane-body p { margin: 0 0 12px; }
+.pane-stage { margin: 0; background: var(--bezel); padding: 10px; border-radius: 4px; }
+.pane-stage.lite { background: #fff; border: 1px solid var(--line); }
+.pane-stage img { margin: 0 auto; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 190px); }
+.pane-body .pane-cap { margin: 14px 0 0; font-size: 1.02rem; font-weight: 500; }
+
+@media screen and (max-width: 1240px) {
+  main { padding-inline: 32px; }
+  .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 600px) {
-  .top { flex-direction: column; align-items: flex-start; }
-  .speed { grid-template-columns: minmax(0, 1fr); }
-  .speed div + div { border-left: 0; border-top: 1px solid var(--line); }
-  .grid, .grid.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .grid figcaption { font-size: .82rem; padding: 6px 8px 8px; }
-  .lb-stage { padding: 56px 8px 0; }
-  .lb-btn { top: auto; bottom: -4px; transform: none; height: 44px; }
-  .lb-bar { padding-inline: 64px; }
+@media screen and (max-width: 1040px) {
+  .flow.f3, .flow.f6 { grid-template-columns: minmax(0, 1fr); gap: 6px 0; }
+  .arr { border: 0; border-inline: 8px solid transparent; border-top: 11px solid var(--ink); }
+  .loop { grid-column: 1; margin: 6px 0 0; padding: 0 0 0 12px; text-align: left; border-left: 4px solid var(--amber); }
+  .loop::before, .loop::after { content: none; }
+  .ways ul { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media screen and (max-width: 880px) {
+  .shell { display: block; }
+  .side { position: static; height: auto; padding: 10px 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .side-head { padding: 0; }
+  .brand { font-size: 1.1rem; }
+  .brand small { display: inline; margin-left: 8px; }
+  .nav-toggle { display: block; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); cursor: pointer; font-size: .9rem; }
+  .side:not(.nav-open) .side-body { display: none; }
+  .side-body { padding-top: 10px; }
+  .side nav a.n-l1, .side nav a.n-co, .side nav a.n-work { padding-block: 7px; }
+  .n-row { grid-template-columns: minmax(0, 1fr) 44px; }
+  main { padding: 20px 16px 48px; }
+  .flag { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cab { flex-direction: row; }
+  .cab-screen { flex: 0 0 42%; display: flex; align-items: center; padding: 6px; }
+  .cab-plate { border-top: 0; border-left: 4px solid var(--amber); padding: 12px; gap: 6px; }
+  .cab-plate b { font-size: 1.1rem; }
+  .spec { font-size: .82rem; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .duty { grid-template-columns: minmax(0, 1fr); }
+  .ways { padding: 22px 18px 24px; }
+  .thumbs { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .thumbs.big { grid-template-columns: minmax(0, 1fr); }
+  .pane-body { padding: 14px 14px 24px; }
+  .pane-stage img { max-height: calc(100vh - 220px); }
+}
+@media screen and (max-width: 560px) {
+  .wall { grid-template-columns: minmax(0, 1fr); }
+  .card { flex-direction: row; }
+  .card .thumb { flex: 0 0 38%; aspect-ratio: auto; position: relative; min-height: 96px; }
+  .card .thumb img { position: absolute; inset: 0; }
+  .pager { flex-direction: column; }
+  .pager a { max-width: none; }
+  .pager .next { margin-left: 0; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cab-screen img, .thumb img { transition: none; }
+  .pane { animation: none; }
+}
+
+/* 列印與轉 PDF：流水帳版。側欄不印；第一頁是總覽與經歷表，之後每家公司起新頁，底下接它的作品。
+   紙張用 A4 的比例放大（280×396mm），版面才排得下三欄；印到 A4 時字約 9pt。 */
+@page { size: 280mm 396mm; margin: 13mm 14mm 15mm; @bottom-center { content: counter(page) " / " counter(pages); font-family: "Noto Sans TC", sans-serif; font-size: 9pt; color: #4d596d; } }
+@media print {
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .shell { display: block; }
+  .side, .pane, .shade, .pager, .cab-more, .no-print { display: none !important; }
+  html.js .view:not(.on) { display: block; }
+  .print-only { display: block; }
+  table.print-only { display: table; }
+  main { max-width: none; padding: 0; }
+  a { text-decoration: none; }
+  .p-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin: 0 0 22px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font-weight: 700; }
+  .p-head span { font-weight: 400; font-size: .86rem; color: var(--slate); }
+  .view.co.pb, #lab { break-before: page; }
+  .view.co { break-inside: avoid; }
+  .view.co:not(.pb) { margin-top: 24px; padding-top: 18px; border-top: 2px solid var(--ink); }
+  #ways { break-before: page; }
+  .view.wk { margin-top: 24px; padding-top: 18px; border-top: 2px solid var(--ink); }
+  .flow { margin-top: 14px; }
+  .role { margin: 10px 0 12px; }
+  h2.sub { margin-top: 18px; }
+  .duty div { padding: 7px 0 8px; }
+  .wk h2.sub small, .co h2.sub small { display: none; }
+  .career th, .career td { padding: 6px 14px; }
+  .view.wk h1 { font-size: 1.7rem; }
+  .wk-top, .shot, .cab, .step, .duty div, .career tr, .ways li { break-inside: avoid; }
+  h1, h2, .crumb, .pg-lead { break-after: avoid; }
+  .zoom, .zoom.lite { background: none; cursor: default; }
+  .term { cursor: default; text-decoration: none; }
+  .main .zoom img { max-height: 380px; }
+  .thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .thumbs figcaption { font-size: .74rem; line-height: 1.4; }
+  .thumbs.big { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 430px; gap: 12px; }
+  .thumbs.big figcaption { font-size: .78rem; }
+  .wk-media.few { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .wk-media.few.nb { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .few .main .zoom img { max-height: 300px; }
+  .few h2.sub { margin: 0 0 8px; font-size: 1rem; }
+  .few .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .few.nb .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .few .thumbs:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  .thumbs figcaption { display: block; overflow: visible; }
+  .ways { background: none; color: inherit; border: 1px solid var(--line); }
+  .ways h3 { color: var(--ink); }
+  .ways p { color: var(--slate); }
+  .note { margin-top: 18px; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <span class="brand">遊戲企劃作品集</span>
-    <nav aria-label="頁內導覽"><a href="#pusher">複合機台</a><a href="#platform">遠端遊玩平台</a><a href="#forge">鍛造大師</a><a href="#shmup">絕境孤航</a><a href="#ways">工作方式</a></nav>
-  </header>
+<div class="shell">
+<!-- 左：側欄。三層：區塊入口 > 公司（新到舊）> 作品。作品預設收合，由右邊的 > 鈕開關；要加作品，在那家公司底下加一行連結，並在中間加一個 section.view -->
+<header class="side">
+  <div class="side-head">
+    <a class="brand" href="#home">林煌耆<small>遊戲企劃 × 專案負責人</small></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="side-body">目錄</button>
+  </div>
+  <div class="side-body" id="side-body">
+    <nav aria-label="經歷與作品"><div class="n-block"><a class="n-l1" href="#home">作品總覽</a></div><div class="n-block"><h2 class="n-sec">經歷<small>新到舊</small></h2><div class="n-cos"><div class="n-grp" data-id="co-now"><div class="n-row"><a class="n-co" href="#co-now"><b>現職街機公司</b><span class="n-when">2025/9－現在</span><span class="n-role">街機企劃課長</span><span class="n-hi">把規格直接做成整機模擬器</span></a><button class="n-tog" type="button" aria-expanded="false" aria-controls="nw-co-now" aria-label="展開或收合「現職街機公司」的作品"><span class="n-chev" aria-hidden="true"></span></button></div><ul class="n-works" id="nw-co-now"><li><a class="n-work" href="#pusher">捕魚 × 實體推幣複合機台</a></li><li><a class="n-work" href="#platform">街機遠端遊玩平台</a></li></ul></div><div class="n-grp" data-id="co-lianhe"><div class="n-row"><a class="n-co" href="#co-lianhe"><b>聯和科創</b><span class="n-when">2024/11－2025/3</span><span class="n-role">資深遊戲企劃</span></a><button class="n-tog" type="button" aria-expanded="false" aria-controls="nw-co-lianhe" aria-label="展開或收合「聯和科創」的作品"><span class="n-chev" aria-hidden="true"></span></button></div><ul class="n-works" id="nw-co-lianhe"><li><a class="n-work" href="#combo">COMBO 平台</a></li></ul></div><div class="n-grp" data-id="co-zero"><div class="n-row"><a class="n-co" href="#co-zero"><b>Zerologix 零輯</b><span class="n-when">2023/11－2024/11</span><span class="n-role">產品／專案經理</span></a><button class="n-tog" type="button" aria-expanded="false" aria-controls="nw-co-zero" aria-label="展開或收合「Zerologix 零輯」的作品"><span class="n-chev" aria-hidden="true"></span></button></div><ul class="n-works" id="nw-co-zero"><li><a class="n-work" href="#acy">ACY Verse</a></li></ul></div><div class="n-grp" data-id="co-future"><div class="n-row"><a class="n-co" href="#co-future"><b>未來軟體</b><span class="n-when">2023/6－2023/10</span><span class="n-role">專案主管</span><span class="n-hi">捕魚 App 三個月上線</span></a><button class="n-tog" type="button" aria-expanded="false" aria-controls="nw-co-future" aria-label="展開或收合「未來軟體」的作品"><span class="n-chev" aria-hidden="true"></span></button></div><ul class="n-works" id="nw-co-future"><li><a class="n-work" href="#fishing">開心捕魚</a></li></ul></div><div class="n-grp" data-id="co-gameone"><div class="n-row"><a class="n-co" href="#co-gameone"><b>Gameone 智傲</b><span class="n-when">2019/11－2023/5</span><span class="n-role">專案管理主管</span><span class="n-hi">自研手遊《魔幻愛麗絲》照時程上架</span></a><button class="n-tog" type="button" aria-expanded="false" aria-controls="nw-co-gameone" aria-label="展開或收合「Gameone 智傲」的作品"><span class="n-chev" aria-hidden="true"></span></button></div><ul class="n-works" id="nw-co-gameone"><li><a class="n-work" href="#alice">魔幻愛麗絲</a></li><li><a class="n-work" href="#fire">火焰連擊（閃電老虎機）</a></li><li><a class="n-work" href="#tonight">今晚打牌、台灣 16 張麻將</a></li></ul></div><div class="n-grp" data-id="co-chili"><div class="n-row"><a class="n-co" href="#co-chili"><b>紅心辣椒</b><span class="n-when">2019/1－2019/11</span><span class="n-role">專案主管</span></a><button class="n-tog" type="button" aria-expanded="false" aria-controls="nw-co-chili" aria-label="展開或收合「紅心辣椒」的作品"><span class="n-chev" aria-hidden="true"></span></button></div><ul class="n-works" id="nw-co-chili"><li><a class="n-work" href="#wasabi">哇沙米娛樂城</a></li></ul></div><div class="n-grp" data-id="co-up"><div class="n-row"><a class="n-co" href="#co-up"><b>向上國際</b><span class="n-when">2018/7－2018/12</span><span class="n-role">遊戲企劃</span></a><button class="n-tog" type="button" aria-expanded="false" aria-controls="nw-co-up" aria-label="展開或收合「向上國際」的作品"><span class="n-chev" aria-hidden="true"></span></button></div><ul class="n-works" id="nw-co-up"><li><a class="n-work" href="#dragon">龍神 SLOT</a></li></ul></div><div class="n-grp" data-id="co-igs"><div class="n-row"><a class="n-co" href="#co-igs"><b>鈊象電子</b><span class="n-when">2015/12－2018/6</span><span class="n-role">遊戲企劃</span><span class="n-hi">20 多款 App 整合成一款</span></a><button class="n-tog" type="button" aria-expanded="false" aria-controls="nw-co-igs" aria-label="展開或收合「鈊象電子」的作品"><span class="n-chev" aria-hidden="true"></span></button></div><ul class="n-works" id="nw-co-igs"><li><a class="n-work" href="#aio">明星 3 缺 1 All in One</a></li></ul></div><div class="n-grp"><div class="n-row"><a class="n-co" href="#co-saint"><b>聖工坊</b><span class="n-when">2015/3－2015/9</span><span class="n-role">遊戲企劃師</span></a></div></div><div class="n-grp"><div class="n-row"><a class="n-co" href="#co-huaxing"><b>華興補習班</b><span class="n-when">2013/9－2014/10</span><span class="n-role">訓育組組長</span></a></div></div><div class="n-grp"><div class="n-row"><a class="n-co" href="#co-mobili"><b>魔比力工作室</b><span class="n-when">2012/6－2013/9</span><span class="n-role">概念企劃師</span><span class="n-hi">CCMG Award 2013 二獎兩座</span></a></div></div></div></div><div class="n-block"><a class="n-l1" href="#ways">我怎麼用 AI 工作</a><div class="n-grp" data-id="lab"><div class="n-row"><a class="n-l1" href="#lab">提案與個人原型</a><button class="n-tog" type="button" aria-expanded="false" aria-controls="nw-lab" aria-label="展開或收合「提案與個人原型」的作品"><span class="n-chev" aria-hidden="true"></span></button></div><ul class="n-works" id="nw-lab"><li><a class="n-work" href="#forge">鍛造大師</a></li><li><a class="n-work" href="#shmup">絕境孤航</a></li></ul></div></div></nav>
+    <p class="side-foot">聯絡請透過 104 履歷</p>
+  </div>
+</header>
 
-  <section class="hero">
-    <h1>不寫程式，<br>也能把規格做成能玩的東西。</h1>
-    <p class="hero-sub">十餘年遊戲企劃經驗，專精數值、機率與 RTP（返還率）。下面四個作品，都是我先寫好規格，再用 Claude Code、Codex 等 AI 工具親手做出來的：兩個是公司的街機專案，兩個是用 AI 做完整遊戲的提案與原型。</p>
-    <dl class="speed">
-      <div class="was"><dt>以往</dt><dd>光是算法驗證，視難度要 1～2 天到 1～2 週</dd></div>
-      <div class="now"><dt>現在</dt><dd>一款新玩法約 3～4 天，交出規格書＋可操作模擬器</dd></div>
-    </dl>
-    <nav class="tiles" aria-label="作品"><a class="tile" href="#pusher"><img src="img/pusher-01.webp" alt="" width="1552" height="1800"><span class="tile-txt"><span class="kind k-co">公司專案</span><b>捕魚 × 實體推幣複合機台</b></span></a><a class="tile" href="#platform"><img src="img/platform-01.webp" alt="" width="1600" height="900"><span class="tile-txt"><span class="kind k-co">公司專案</span><b>街機遠端遊玩平台</b></span></a><a class="tile" href="#forge"><img src="img/forge-01.webp" alt="" width="1080" height="1920"><span class="tile-txt"><span class="kind k-pitch">提案作品</span><b>鍛造大師</b></span></a><a class="tile" href="#shmup"><img src="img/shmup-tile.webp" alt="" width="800" height="600"><span class="tile-txt"><span class="kind k-solo">個人原型</span><b>絕境孤航</b></span></a></nav>
-  </section>
-
-  <section class="case" id="pusher" aria-labelledby="pusher-t"><header class="case-head"><span class="kind k-co">公司專案</span><h2 id="pusher-t">捕魚 × 實體推幣複合機台</h2><p class="case-lead">實體推幣機結合螢幕捕魚玩法的複合街機。規格書、整機模擬器、算法驗算工具一起交付。</p></header><div class="case-body"><dl class="star"><dt>問題</dt><dd>新玩法同時牽涉實體機構（推盤、球盤、摩天輪）和螢幕裡的捕魚遊戲，算法複雜。光靠紙上計算很難確認 RTP（返還率）和帳目對不對，驗證一次要一兩天到一兩週。</dd><dt>做法</dt><dd>用 Claude Code、Codex 把規格直接做成整機模擬器：3D 機台、開機自檢、後台查帳，還能一鍵快速跑十萬發驗算 RTP。規格書改成網頁版，附泳道流程圖、硬體角色圖和參數表。</dd><dt>成效</dt><dd>一款新玩法約 3～4 天交出規格書＋可操作模擬器，主管和程式開工前就能實際操作、提早發現問題。</dd><dt>角色</dt><dd>算法設計、規格撰寫、AI 協作實作與驗收。</dd></dl><div class="shots"><figure class="shot main"><button type="button" class="zoom" data-src="img/pusher-01.webp" data-cap="整機模擬器：3D 機台正面，螢幕裡正在打怪"><img src="img/pusher-01.webp" alt="整機模擬器：3D 機台正面，螢幕裡正在打怪" width="1552" height="1800" loading="lazy"></button><figcaption>整機模擬器：3D 機台正面，螢幕裡正在打怪</figcaption></figure><div class="grid c2"><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-02.webp" data-cap="換個角度看：推盤、摩天輪、左右門板都是立體的"><img src="img/pusher-02.webp" alt="換個角度看：推盤、摩天輪、左右門板都是立體的" width="1600" height="1720" loading="lazy"></button><figcaption>換個角度看：推盤、摩天輪、左右門板都是立體的</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-03.webp" data-cap="遊戲畫面：特殊武器發動"><img src="img/pusher-03.webp" alt="遊戲畫面：特殊武器發動" width="1600" height="900" loading="lazy"></button><figcaption>遊戲畫面：特殊武器發動</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-04.webp" data-cap="打倒 BOSS：大獎斗倒出、報獎"><img src="img/pusher-04.webp" alt="打倒 BOSS：大獎斗倒出、報獎" width="1600" height="900" loading="lazy"></button><figcaption>打倒 BOSS：大獎斗倒出、報獎</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-05.webp" data-cap="開機自檢：推盤、球盤、摩天輪逐項回報"><img src="img/pusher-05.webp" alt="開機自檢：推盤、球盤、摩天輪逐項回報" width="1600" height="900" loading="lazy"></button><figcaption>開機自檢：推盤、球盤、摩天輪逐項回報</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-06.webp" data-cap="機台後台：查帳頁"><img src="img/pusher-06.webp" alt="機台後台：查帳頁" width="1600" height="900" loading="lazy"></button><figcaption>機台後台：查帳頁</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-07.webp" data-cap="算法驗算：快速跑十萬發，看各玩法觸發次數與 RTP 占比"><img src="img/pusher-07.webp" alt="算法驗算：快速跑十萬發，看各玩法觸發次數與 RTP 占比" width="758" height="1632" loading="lazy"></button><figcaption>算法驗算：快速跑十萬發，看各玩法觸發次數與 RTP 占比</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-08.webp" data-cap="BOSS 大獎計算機：三種押注的模擬結果與分布圖"><img src="img/pusher-08.webp" alt="BOSS 大獎計算機：三種押注的模擬結果與分布圖" width="1600" height="900" loading="lazy"></button><figcaption>BOSS 大獎計算機：三種押注的模擬結果與分布圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-09.webp" data-cap="網頁版規格書：摘要與章節目錄"><img src="img/pusher-09.webp" alt="網頁版規格書：摘要與章節目錄" width="1600" height="900" loading="lazy"></button><figcaption>網頁版規格書：摘要與章節目錄</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-10.webp" data-cap="規格書：機台總流程泳道圖"><img src="img/pusher-10.webp" alt="規格書：機台總流程泳道圖" width="1600" height="900" loading="lazy"></button><figcaption>規格書：機台總流程泳道圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-11.webp" data-cap="規格書：硬體定義與系統角色圖"><img src="img/pusher-11.webp" alt="規格書：硬體定義與系統角色圖" width="1600" height="900" loading="lazy"></button><figcaption>規格書：硬體定義與系統角色圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-12.webp" data-cap="規格書：參數表"><img src="img/pusher-12.webp" alt="規格書：參數表" width="1600" height="900" loading="lazy"></button><figcaption>規格書：參數表</figcaption></figure></div></div></div></section><section class="case" id="platform" aria-labelledby="platform-t"><header class="case-head"><span class="kind k-co">公司專案</span><h2 id="platform-t">街機遠端遊玩平台</h2><p class="case-lead">玩家用手機遠端玩店裡的實體機台。四種角色同一個畫面連動的互動規格模擬器，加上網頁版規格書。</p></header><div class="case-body"><dl class="star"><dt>問題</dt><dd>平台牽涉玩家、店面機台、店員、多層級營運帳號和公司後台。逐頁簡報式的規格書難讀，各方對流程的理解容易不一致。</dd><dt>做法</dt><dd>用 AI 協作做出可以同時操作多種角色的模擬器：玩家手機、店面機台、店員手機、公司後台在同一個畫面連動，含時間快轉、帳務與分潤報表。規格書改成網頁版，用 GitHub 管理版本。</dd><dt>成效</dt><dd>主管和程式直接操作模擬器討論規格，分階段定案，規格書與模擬器同步更新。</dd><dt>角色</dt><dd>系統架構、權限與帳務規劃、AI 協作實作。</dd></dl><div class="shots"><figure class="shot main"><button type="button" class="zoom" data-src="img/platform-01.webp" data-cap="四種角色同一個畫面：玩家手機、店面機台、店員手機"><img src="img/platform-01.webp" alt="四種角色同一個畫面：玩家手機、店面機台、店員手機" width="1600" height="900" loading="lazy"></button><figcaption>四種角色同一個畫面：玩家手機、店面機台、店員手機</figcaption></figure><div class="grid c2"><figure class="shot"><button type="button" class="zoom" data-src="img/platform-02.webp" data-cap="玩家掃碼註冊後，手機進入遊戲大廳"><img src="img/platform-02.webp" alt="玩家掃碼註冊後，手機進入遊戲大廳" width="1600" height="900" loading="lazy"></button><figcaption>玩家掃碼註冊後，手機進入遊戲大廳</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-03.webp" data-cap="店面機台開分後進入遊戲"><img src="img/platform-03.webp" alt="店面機台開分後進入遊戲" width="1600" height="900" loading="lazy"></button><figcaption>店面機台開分後進入遊戲</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-04.webp" data-cap="彩金觸發：機台上的小遊戲"><img src="img/platform-04.webp" alt="彩金觸發：機台上的小遊戲" width="1600" height="900" loading="lazy"></button><figcaption>彩金觸發：機台上的小遊戲</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-05.webp" data-cap="公司後台：遊戲報表"><img src="img/platform-05.webp" alt="公司後台：遊戲報表" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：遊戲報表</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-06.webp" data-cap="公司後台：代理帳號設定"><img src="img/platform-06.webp" alt="公司後台：代理帳號設定" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：代理帳號設定</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-07.webp" data-cap="公司後台：代理權限"><img src="img/platform-07.webp" alt="公司後台：代理權限" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：代理權限</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-08.webp" data-cap="公司後台：機台清單"><img src="img/platform-08.webp" alt="公司後台：機台清單" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：機台清單</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-09.webp" data-cap="網頁版規格書：功能總表（功能編號、期別、狀態）"><img src="img/platform-09.webp" alt="網頁版規格書：功能總表（功能編號、期別、狀態）" width="1600" height="1000" loading="lazy"></button><figcaption>網頁版規格書：功能總表（功能編號、期別、狀態）</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-10.webp" data-cap="規格書：帳號架構與權限"><img src="img/platform-10.webp" alt="規格書：帳號架構與權限" width="1600" height="1000" loading="lazy"></button><figcaption>規格書：帳號架構與權限</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-11.webp" data-cap="規格書：註冊與登入泳道流程"><img src="img/platform-11.webp" alt="規格書：註冊與登入泳道流程" width="1600" height="1000" loading="lazy"></button><figcaption>規格書：註冊與登入泳道流程</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-12.webp" data-cap="規格書：視訊串流概念與帳務流程"><img src="img/platform-12.webp" alt="規格書：視訊串流概念與帳務流程" width="1600" height="1000" loading="lazy"></button><figcaption>規格書：視訊串流概念與帳務流程</figcaption></figure></div></div></div></section><section class="case" id="forge" aria-labelledby="forge-t"><header class="case-head"><span class="kind k-pitch">提案作品</span><h2 id="forge-t">鍛造大師</h2><p class="case-lead">街機提案：接委託、用砂輪磨劍、在鐵砧上敲等級、交貨給客人。企劃、美術、音樂到程式都用 AI 協作，做成一款完整可玩的遊戲。</p></header><div class="case-body"><dl class="star"><dt>問題</dt><dd>提案如果只有企劃書，很難讓人感受到好不好玩。新機台的手感、節奏和獎勵，要實際玩過才知道。</dd><dt>做法</dt><dd>從手感原型開始，幾乎每天迭代一版。角色立繪、材質和音樂音效用 AI 生成；加入客人圖鑑、小故事、神兵榜，並用程式自動代打驗證數值。</dd><dt>成效</dt><dd>約九天從 v0.1 做到 v0.30，完成可以從頭玩到尾的提案版本與導覽影片。</dd><dt>角色</dt><dd>玩法與數值設計、角色與台詞、美術方向、AI 協作實作。</dd></dl><div class="shots"><figure class="shot main"><button type="button" class="zoom" data-src="img/forge-01.webp" data-cap="接單：精靈女王要一把「細細的、像月光一樣」的刺劍"><img src="img/forge-01.webp" alt="接單：精靈女王要一把「細細的、像月光一樣」的刺劍" width="1080" height="1920" loading="lazy"></button><figcaption>接單：精靈女王要一把「細細的、像月光一樣」的刺劍</figcaption></figure><div class="grid c3"><figure class="shot"><button type="button" class="zoom" data-src="img/forge-02.webp" data-cap="選委託：普通、高級、頂級三種價位"><img src="img/forge-02.webp" alt="選委託：普通、高級、頂級三種價位" width="1080" height="1920" loading="lazy"></button><figcaption>選委託：普通、高級、頂級三種價位</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-03.webp" data-cap="磨劍：照客人指定的造型，用砂輪把鐵坯磨出劍形"><img src="img/forge-03.webp" alt="磨劍：照客人指定的造型，用砂輪把鐵坯磨出劍形" width="1080" height="1920" loading="lazy"></button><figcaption>磨劍：照客人指定的造型，用砂輪把鐵坯磨出劍形</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-04.webp" data-cap="鐵砧強化：每敲一錘決定成敗，等級越高價值越高"><img src="img/forge-04.webp" alt="鐵砧強化：每敲一錘決定成敗，等級越高價值越高" width="1080" height="1920" loading="lazy"></button><figcaption>鐵砧強化：每敲一錘決定成敗，等級越高價值越高</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-05.webp" data-cap="交貨：客人依成品評價，給出星等與成交價"><img src="img/forge-05.webp" alt="交貨：客人依成品評價，給出星等與成交價" width="1080" height="1920" loading="lazy"></button><figcaption>交貨：客人依成品評價，給出星等與成交價</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-06.webp" data-cap="客人圖鑑：每位客人都有自己的委託台詞與反應"><img src="img/forge-06.webp" alt="客人圖鑑：每位客人都有自己的委託台詞與反應" width="1080" height="1920" loading="lazy"></button><figcaption>客人圖鑑：每位客人都有自己的委託台詞與反應</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-07.webp" data-cap="客人大圖與小故事：九尾狐"><img src="img/forge-07.webp" alt="客人大圖與小故事：九尾狐" width="1080" height="1920" loading="lazy"></button><figcaption>客人大圖與小故事：九尾狐</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-08.webp" data-cap="材質圖鑑：每種材質有自己的來歷與花紋"><img src="img/forge-08.webp" alt="材質圖鑑：每種材質有自己的來歷與花紋" width="1080" height="1920" loading="lazy"></button><figcaption>材質圖鑑：每種材質有自己的來歷與花紋</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-09.webp" data-cap="神兵榜：記錄打出來的最高等級武器"><img src="img/forge-09.webp" alt="神兵榜：記錄打出來的最高等級武器" width="1080" height="1920" loading="lazy"></button><figcaption>神兵榜：記錄打出來的最高等級武器</figcaption></figure></div></div></div></section><section class="case" id="shmup" aria-labelledby="shmup-t"><header class="case-head"><span class="kind k-solo">個人原型</span><h2 id="shmup-t">絕境孤航</h2><p class="case-lead">縱向捲軸射擊遊戲：五關五隻 BOSS、彈幕、劇情與副官對話。從概念圖到可以從頭玩到尾，一個人用 AI 協作完成。</p></header><div class="case-body"><dl class="star"><dt>問題</dt><dd>想驗證：不寫程式的企劃，能不能靠 AI 把一個射擊遊戲做到有完整關卡、BOSS 和劇情的程度。</dd><dt>做法</dt><dd>先用 AI 概念圖定出五隻 BOSS 的造型與世界觀，再拆成遊戲用的零件圖。彈幕、關卡節奏邊玩邊調；劇情用自己做的劇情編輯器改完直接匯入遊戲。</dd><dt>成效</dt><dd>一週內迭代 80 多次（v0.0.1 → v0.4.59），五關都能從頭玩到尾。</dd><dt>角色</dt><dd>關卡與 BOSS 設計、世界觀與台詞、美術方向、AI 協作實作。</dd></dl><div class="shots"><figure class="shot main"><button type="button" class="zoom" data-src="img/shmup-01.webp" data-cap="BOSS 概念圖：先用 AI 定出五隻 BOSS 的造型"><img src="img/shmup-01.webp" alt="BOSS 概念圖：先用 AI 定出五隻 BOSS 的造型" width="1600" height="469" loading="lazy"></button><figcaption>BOSS 概念圖：先用 AI 定出五隻 BOSS 的造型</figcaption></figure><div class="grid c2"><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-02.webp" data-cap="做進遊戲後的五隻 BOSS 與稱號"><img src="img/shmup-02.webp" alt="做進遊戲後的五隻 BOSS 與稱號" width="1600" height="469" loading="lazy"></button><figcaption>做進遊戲後的五隻 BOSS 與稱號</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-03.webp" data-cap="標題畫面與難度選擇"><img src="img/shmup-03.webp" alt="標題畫面與難度選擇" width="1600" height="900" loading="lazy"></button><figcaption>標題畫面與難度選擇</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-04.webp" data-cap="道中：編隊敵機與彈幕"><img src="img/shmup-04.webp" alt="道中：編隊敵機與彈幕" width="1600" height="900" loading="lazy"></button><figcaption>道中：編隊敵機與彈幕</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-05.webp" data-cap="劇情對話：副官立繪"><img src="img/shmup-05.webp" alt="劇情對話：副官立繪" width="1600" height="900" loading="lazy"></button><figcaption>劇情對話：副官立繪</figcaption></figure></div></div></div></section>
+<!-- 中：一次只顯示一頁（section.view）。每頁不超過兩個畫面高 -->
+<main>
+  <section class="view on" id="home" data-title="作品總覽">
+    <p class="print-only p-head">林煌耆｜遊戲企劃作品與經歷<span>線上版（圖片可以點開放大）：<a href="https://pleaseask.github.io/portfolio/">https://pleaseask.github.io/portfolio/</a></span></p>
+    <div class="hero">
+      <p class="who">遊戲企劃 × 專案負責人，現任街機企劃課長</p>
+      <h1>十年，把規格變成上線的產品。</h1>
+      <p class="hero-sub">做過麻將、SLOT、捕魚、街機與手遊。現在用 AI 把規格直接做成能玩的模擬器。</p>
+      <nav class="flag" aria-label="代表作"><a class="cab" href="#aio"><span class="cab-screen"><img src="img/aio-01.webp" alt="明星 3 缺 1 整合後的大廳" width="698" height="393"></span><span class="cab-plate"><b>20 多款 App，整合成一款</b><dl class="spec"><dt>作品</dt><dd>明星 3 缺 1 All in One</dd><dt>公司</dt><dd>鈊象電子，2016–2018</dd><dt>角色</dt><dd>整合版主力企劃</dd></dl><span class="cab-more">看問題、做法與成效</span></span></a><a class="cab" href="#alice"><span class="cab-screen"><img src="img/alice-cover.webp" alt="魔幻愛麗絲上市版本畫面" width="1600" height="900"></span><span class="cab-plate"><b>人手吃緊，仍照原時程上架</b><dl class="spec"><dt>作品</dt><dd>魔幻愛麗絲</dd><dt>公司</dt><dd>Gameone 智傲，2022–2023</dd><dt>角色</dt><dd>主企劃兼專案負責人</dd></dl><span class="cab-more">看問題、做法與成效</span></span></a><a class="cab" href="#pusher"><span class="cab-screen"><img src="img/pusher-cover.webp" alt="捕魚推幣複合機台的整機模擬器" width="1600" height="900"></span><span class="cab-plate"><b>程式開工前，機台已經能玩</b><dl class="spec"><dt>作品</dt><dd>捕魚 × 實體推幣複合機台</dd><dt>公司</dt><dd>現職街機公司</dd><dt>角色</dt><dd>算法與規格，AI 協作實作</dd></dl><span class="cab-more">看問題、做法與成效</span></span></a></nav>
+    </div>
+    <h2 class="sub no-print">其他作品<small>點任何一張，看當時的問題、我的做法與成效</small></h2>
+    <div class="wall no-print"><a class="card" href="#platform"><span class="thumb"><img src="img/platform-01.webp" alt="" width="1600" height="900" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>現職街機公司</span></span><span class="c-name">街機遠端遊玩平台</span><span class="c-line">玩家用手機遠端玩店裡的實體機台。四種角色同畫面連動的規格模擬器</span></span></a><a class="card" href="#fire"><span class="thumb"><img src="img/fire-01.webp" alt="" width="1600" height="901" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>Gameone 智傲</span><span>2020</span></span><span class="c-name">火焰連擊（閃電老虎機）</span><span class="c-line">麻將遊戲裡的獨創 SLOT，上線後玩家反應熱烈</span></span></a><a class="card" href="#tonight"><span class="thumb"><img src="img/tonight-01.webp" alt="" width="749" height="418" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>Gameone 智傲</span><span>2019–2023</span></span><span class="c-name">今晚打牌、台灣 16 張麻將</span><span class="c-line">把單一港式麻將改成多遊戲大廳，並寫出台灣 16 張麻將的完整規格</span></span></a><a class="card" href="#fishing"><span class="thumb"><img src="img/fishing-01.webp" alt="" width="1600" height="685" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>未來軟體</span><span>2023</span></span><span class="c-name">開心捕魚</span><span class="c-line">三個月內，把捕魚遊戲做成手機 App 上線</span></span></a><a class="card" href="#acy"><span class="thumb"><img src="img/acy-02.webp" alt="" width="1600" height="800" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>Zerologix 零輯</span><span>2023–2024</span></span><span class="c-name">ACY Verse</span><span class="c-line">把遊戲機制帶進外匯交易 App</span></span></a><a class="card" href="#combo"><span class="thumb"><img src="img/combo-cover.webp" alt="" width="1600" height="900" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>聯和科創</span><span>2024–2025</span></span><span class="c-name">COMBO 平台</span><span class="c-line">從零規劃面向東南亞的遊戲平台與後台</span></span></a><a class="card" href="#wasabi"><span class="thumb"><img src="img/wasabi-cover.webp" alt="" width="1600" height="700" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>紅心辣椒</span><span>2019</span></span><span class="c-name">哇沙米娛樂城</span><span class="c-line">日韓系美術加萌寵代打的休閒博奕手遊，照時程上線</span></span></a><a class="card" href="#dragon"><span class="thumb"><img src="img/dragon-cover.webp" alt="" width="1600" height="900" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>向上國際</span><span>2018</span></span><span class="c-name">龍神 SLOT</span><span class="c-line">主攻歐美市場的中國風實體 SLOT 機台，完成後送 GLI 審核</span></span></a><a class="card" href="#forge"><span class="thumb"><img src="img/forge-01.webp" alt="" width="1080" height="1920" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>提案作品</span></span><span class="c-name">鍛造大師</span><span class="c-line">街機提案：接委託、磨劍、敲等級、交貨。企劃、美術、音樂到程式都用 AI 協作，做成完整可玩的遊戲</span></span></a><a class="card" href="#shmup"><span class="thumb"><img src="img/shmup-tile.webp" alt="" width="800" height="600" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>個人原型</span></span><span class="c-name">絕境孤航</span><span class="c-line">縱向捲軸射擊遊戲：五關五隻 BOSS、彈幕、劇情與副官對話，一個人用 AI 協作完成</span></span></a></div>
+    <h2 class="sub print-only">經歷</h2>
+    <table class="career print-only">
+      <thead><tr><th scope="col">期間</th><th scope="col">公司</th><th scope="col">職稱</th><th scope="col">代表作</th></tr></thead>
+      <tbody><tr><td class="when">2025/9－現在</td><td class="co">現職街機公司</td><td class="role">街機企劃課長</td><td><a href="#pusher">捕魚 × 實體推幣複合機台</a>、<a href="#platform">街機遠端遊玩平台</a></td></tr><tr><td class="when">2024/11－2025/3</td><td class="co">聯和科創</td><td class="role">資深遊戲企劃</td><td><a href="#combo">COMBO 平台</a></td></tr><tr><td class="when">2023/11－2024/11</td><td class="co">Zerologix 零輯</td><td class="role">產品／專案經理</td><td><a href="#acy">ACY Verse</a></td></tr><tr><td class="when">2023/6－2023/10</td><td class="co">未來軟體</td><td class="role">專案主管</td><td><a href="#fishing">開心捕魚</a></td></tr><tr><td class="when">2019/11－2023/5</td><td class="co">Gameone 智傲</td><td class="role">專案管理主管</td><td><a href="#alice">魔幻愛麗絲</a>、<a href="#fire">火焰連擊（閃電老虎機）</a>、<a href="#tonight">今晚打牌、台灣 16 張麻將</a></td></tr><tr><td class="when">2019/1－2019/11</td><td class="co">紅心辣椒</td><td class="role">專案主管</td><td><a href="#wasabi">哇沙米娛樂城</a></td></tr><tr><td class="when">2018/7－2018/12</td><td class="co">向上國際</td><td class="role">遊戲企劃</td><td><a href="#dragon">龍神 SLOT</a></td></tr><tr><td class="when">2015/12－2018/6</td><td class="co">鈊象電子</td><td class="role">遊戲企劃</td><td><a href="#aio">明星 3 缺 1 All in One</a></td></tr><tr><td class="when">2015/3－2015/9</td><td class="co">聖工坊</td><td class="role">遊戲企劃師</td><td>在小型團隊裡負責遊戲劇本、新案提案與自製桌遊。</td></tr><tr><td class="when">2013/9－2014/10</td><td class="co">華興補習班</td><td class="role">訓育組組長</td><td>負責補習班日常營運與教學。</td></tr><tr><td class="when">2012/6－2013/9</td><td class="co">魔比力行動遊戲工作室</td><td class="role">概念企劃師</td><td>參與三款手機遊戲的企劃。</td></tr></tbody>
+    </table>
+    <p class="note">公司專案的畫面中，部分數字、參數與名稱經過模糊處理，避免被直接照抄；版面、欄位與流程都保留原樣。</p>
+  </section><section class="view co pb" id="co-now" data-title="現職街機公司"><p class="crumb"><span>街機企劃課長</span><span>2025/9－現在</span></p><h1>現職街機公司</h1><p class="pg-lead">帶領 8 人企劃課，負責公司全系列街機企劃。</p><h2 class="sub no-print">作品</h2><div class="wall no-print"><a class="card" href="#pusher"><span class="thumb"><img src="img/pusher-cover.webp" alt="" width="1600" height="900" loading="lazy"></span><span class="c-txt"><span class="c-meta"></span><span class="c-name">捕魚 × 實體推幣複合機台</span><span class="c-line">實體推幣機結合螢幕捕魚玩法的複合街機。規格書、整機模擬器、算法驗算工具一起交付</span></span></a><a class="card" href="#platform"><span class="thumb"><img src="img/platform-01.webp" alt="" width="1600" height="900" loading="lazy"></span><span class="c-txt"><span class="c-meta"></span><span class="c-name">街機遠端遊玩平台</span><span class="c-line">玩家用手機遠端玩店裡的實體機台。四種角色同畫面連動的規格模擬器</span></span></a></div><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>機台遊戲規劃</dt><dd>親子機、捕魚機、推幣機、輪盤機與複合機台的玩法、數值與機率（<button type="button" class="term" data-term="rtp">RTP</button>）規劃，含實體機構與螢幕遊戲的整合設計。</dd></div><div><dt>AI 導入</dt><dd>以 AI 工具製作規格驗證模擬器與提案原型；大型專案規格書網頁化；整理公司知識庫與工作流程。</dd></div><div><dt>遊戲平台規劃</dt><dd>手機遠端遊玩實體機台的平台，含營運帳號、代理、帳務與分潤報表、後台設計。</dd></div><div><dt>專案與成員管理</dt><dd>日／週／月／季目標拆解與進度追蹤；企劃招募流程與考題建置；每月一對一面談；課內考績評核。</dd></div><div><dt>技術轉換</dt><dd>2D 遊戲轉 3D 引擎的作法分析與架構拆解重構。</dd></div><div><dt>多部門協作溝通</dt><dd>業務、客戶、程式、美術、硬體採購之間的溝通窗口。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#home"><small>上一頁</small>作品總覽</a><a class="next" href="#pusher"><small>下一頁</small>捕魚 × 實體推幣複合機台</a></nav></section><section class="view wk" id="pusher" data-title="捕魚 × 實體推幣複合機台" data-co="co-now"><div class="wk-top"><p class="crumb"><a href="#co-now">現職街機公司</a></p><h1>捕魚 × 實體推幣複合機台</h1><p class="pg-lead">實體推幣機結合螢幕捕魚玩法的複合街機。規格書、整機模擬器、算法驗算工具一起交付。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>新玩法同時牽涉實體機構（推盤、球盤、摩天輪）和螢幕裡的捕魚遊戲，算法複雜，<button type="button" class="term" data-term="rtp">RTP</button> 和帳目都需要實際跑過才能確認。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>用 Claude Code、Codex 把規格直接做成<button type="button" class="term" data-term="sim">整機模擬器</button>：3D 機台、開機自檢、後台查帳，還能一鍵快速跑十萬發驗算 RTP。規格書改成網頁版，附<button type="button" class="term" data-term="lane">泳道流程圖</button>、硬體角色圖和參數表。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>規格書、整機模擬器、算法驗算工具一起交付。主管和程式開工前就能實際操作，提早發現問題。</p></div></div><p class="role"><b>我的角色</b>算法設計、規格撰寫、AI 協作實作與驗收。</p><figure class="shot main"><button type="button" class="zoom" data-src="img/pusher-01.webp" data-cap="整機模擬器：3D 機台正面，螢幕裡正在打怪"><img src="img/pusher-01.webp" alt="整機模擬器：3D 機台正面，螢幕裡正在打怪" width="1552" height="1800"></button><figcaption>整機模擬器：3D 機台正面，螢幕裡正在打怪</figcaption></figure></div><h2 class="sub">更多畫面<small>共 11 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-02.webp" data-cap="換個角度看：推盤、摩天輪、左右門板都是立體的"><img src="img/pusher-02.webp" alt="換個角度看：推盤、摩天輪、左右門板都是立體的" width="1600" height="1720" loading="lazy"></button><figcaption>換個角度看：推盤、摩天輪、左右門板都是立體的</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-03.webp" data-cap="遊戲畫面：特殊武器發動"><img src="img/pusher-03.webp" alt="遊戲畫面：特殊武器發動" width="1600" height="900" loading="lazy"></button><figcaption>遊戲畫面：特殊武器發動</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-04.webp" data-cap="打倒 BOSS：大獎斗倒出、報獎"><img src="img/pusher-04.webp" alt="打倒 BOSS：大獎斗倒出、報獎" width="1600" height="900" loading="lazy"></button><figcaption>打倒 BOSS：大獎斗倒出、報獎</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-05.webp" data-cap="開機自檢：推盤、球盤、摩天輪逐項回報"><img src="img/pusher-05.webp" alt="開機自檢：推盤、球盤、摩天輪逐項回報" width="1600" height="900" loading="lazy"></button><figcaption>開機自檢：推盤、球盤、摩天輪逐項回報</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-06.webp" data-cap="機台後台：查帳頁"><img src="img/pusher-06.webp" alt="機台後台：查帳頁" width="1600" height="900" loading="lazy"></button><figcaption>機台後台：查帳頁</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-07.webp" data-cap="算法驗算：快速跑十萬發，看各玩法觸發次數與 RTP 占比"><img src="img/pusher-07.webp" alt="算法驗算：快速跑十萬發，看各玩法觸發次數與 RTP 占比" width="758" height="1632" loading="lazy"></button><figcaption>算法驗算：快速跑十萬發，看各玩法觸發次數與 RTP 占比</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-08.webp" data-cap="BOSS 大獎計算機：三種押注的模擬結果與分布圖"><img src="img/pusher-08.webp" alt="BOSS 大獎計算機：三種押注的模擬結果與分布圖" width="1600" height="900" loading="lazy"></button><figcaption>BOSS 大獎計算機：三種押注的模擬結果與分布圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-09.webp" data-cap="網頁版規格書：摘要與章節目錄"><img src="img/pusher-09.webp" alt="網頁版規格書：摘要與章節目錄" width="1600" height="900" loading="lazy"></button><figcaption>網頁版規格書：摘要與章節目錄</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-10.webp" data-cap="規格書：機台總流程泳道圖"><img src="img/pusher-10.webp" alt="規格書：機台總流程泳道圖" width="1600" height="900" loading="lazy"></button><figcaption>規格書：機台總流程泳道圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-11.webp" data-cap="規格書：硬體定義與系統角色圖"><img src="img/pusher-11.webp" alt="規格書：硬體定義與系統角色圖" width="1600" height="900" loading="lazy"></button><figcaption>規格書：硬體定義與系統角色圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/pusher-12.webp" data-cap="規格書：參數表"><img src="img/pusher-12.webp" alt="規格書：參數表" width="1600" height="900" loading="lazy"></button><figcaption>規格書：參數表</figcaption></figure></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-now"><small>上一頁</small>現職街機公司</a><a class="next" href="#platform"><small>下一頁</small>街機遠端遊玩平台</a></nav></section><section class="view wk" id="platform" data-title="街機遠端遊玩平台" data-co="co-now"><div class="wk-top"><p class="crumb"><a href="#co-now">現職街機公司</a></p><h1>街機遠端遊玩平台</h1><p class="pg-lead">玩家用手機遠端玩店裡的實體機台。四種角色同畫面連動的規格模擬器。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>平台牽涉玩家、店面機台、店員、多層級營運帳號和公司後台，角色多、流程長，各方需要對同一套流程有一致的理解。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>用 AI 協作做出可以同時操作多種角色的模擬器：玩家手機、店面機台、店員手機、公司後台在同一個畫面連動，含時間快轉、帳務與分潤報表。規格書改成網頁版，用 GitHub 管理版本。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>主管和程式直接操作模擬器討論規格，分階段定案，規格書與模擬器同步更新。</p></div></div><p class="role"><b>我的角色</b>系統架構、權限與帳務規劃、AI 協作實作。</p><figure class="shot main"><button type="button" class="zoom" data-src="img/platform-01.webp" data-cap="四種角色同一個畫面：玩家手機、店面機台、店員手機"><img src="img/platform-01.webp" alt="四種角色同一個畫面：玩家手機、店面機台、店員手機" width="1600" height="900"></button><figcaption>四種角色同一個畫面：玩家手機、店面機台、店員手機</figcaption></figure></div><h2 class="sub">更多畫面<small>共 11 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom" data-src="img/platform-02.webp" data-cap="玩家掃碼註冊後，手機進入遊戲大廳"><img src="img/platform-02.webp" alt="玩家掃碼註冊後，手機進入遊戲大廳" width="1600" height="900" loading="lazy"></button><figcaption>玩家掃碼註冊後，手機進入遊戲大廳</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-03.webp" data-cap="店面機台開分後進入遊戲"><img src="img/platform-03.webp" alt="店面機台開分後進入遊戲" width="1600" height="900" loading="lazy"></button><figcaption>店面機台開分後進入遊戲</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-04.webp" data-cap="彩金觸發：機台上的小遊戲"><img src="img/platform-04.webp" alt="彩金觸發：機台上的小遊戲" width="1600" height="900" loading="lazy"></button><figcaption>彩金觸發：機台上的小遊戲</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-05.webp" data-cap="公司後台：遊戲報表"><img src="img/platform-05.webp" alt="公司後台：遊戲報表" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：遊戲報表</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-06.webp" data-cap="公司後台：代理帳號設定"><img src="img/platform-06.webp" alt="公司後台：代理帳號設定" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：代理帳號設定</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-07.webp" data-cap="公司後台：代理權限"><img src="img/platform-07.webp" alt="公司後台：代理權限" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：代理權限</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-08.webp" data-cap="公司後台：機台清單"><img src="img/platform-08.webp" alt="公司後台：機台清單" width="1600" height="900" loading="lazy"></button><figcaption>公司後台：機台清單</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-09.webp" data-cap="網頁版規格書：功能總表（功能編號、期別、狀態）"><img src="img/platform-09.webp" alt="網頁版規格書：功能總表（功能編號、期別、狀態）" width="1600" height="1000" loading="lazy"></button><figcaption>網頁版規格書：功能總表（功能編號、期別、狀態）</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-10.webp" data-cap="規格書：帳號架構與權限"><img src="img/platform-10.webp" alt="規格書：帳號架構與權限" width="1600" height="1000" loading="lazy"></button><figcaption>規格書：帳號架構與權限</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-11.webp" data-cap="規格書：註冊與登入泳道流程"><img src="img/platform-11.webp" alt="規格書：註冊與登入泳道流程" width="1600" height="1000" loading="lazy"></button><figcaption>規格書：註冊與登入泳道流程</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/platform-12.webp" data-cap="規格書：視訊串流概念與帳務流程"><img src="img/platform-12.webp" alt="規格書：視訊串流概念與帳務流程" width="1600" height="1000" loading="lazy"></button><figcaption>規格書：視訊串流概念與帳務流程</figcaption></figure></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#pusher"><small>上一頁</small>捕魚 × 實體推幣複合機台</a><a class="next" href="#co-lianhe"><small>下一頁</small>聯和科創</a></nav></section><section class="view co pb" id="co-lianhe" data-title="聯和科創"><p class="crumb"><span>資深遊戲企劃</span><span>2024/11－2025/3</span></p><h1>聯和科創</h1><p class="pg-lead">帶領企劃小組，從 0 開始規劃新遊戲平台。</p><h2 class="sub no-print">作品</h2><div class="wall no-print"><a class="card" href="#combo"><span class="thumb"><img src="img/combo-cover.webp" alt="" width="1600" height="900" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>2024–2025</span></span><span class="c-name">COMBO 平台</span><span class="c-line">從零規劃面向東南亞的遊戲平台與後台</span></span></a></div><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>APP 遊戲企劃</dt><dd>從 0 開始規劃新遊戲平台的架構、UI／UX、互動與邏輯。</dd></div><div><dt>網頁工具企劃</dt><dd>規劃遊戲上線後營運與客服人員所需的後台功能與網頁工具。</dd></div><div><dt>後台風控企劃</dt><dd>盤點遊戲中所有可能的風險，規劃後台即時監測與管理，並將其模組化。</dd></div><div><dt>國際法規審核</dt><dd>確認遊戲符合菲律賓 <button type="button" class="term" data-term="pagcor">PAGCOR</button> 法規，確保上線時合法合規。</dd></div><div><dt>專案時程控管</dt><dd>專案時程規劃與進度追蹤。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#platform"><small>上一頁</small>街機遠端遊玩平台</a><a class="next" href="#combo"><small>下一頁</small>COMBO 平台</a></nav></section><section class="view wk" id="combo" data-title="COMBO 平台" data-co="co-lianhe"><div class="wk-top"><p class="crumb"><a href="#co-lianhe">聯和科創</a><span>2024–2025</span></p><h1>COMBO 平台</h1><p class="pg-lead">從零規劃面向東南亞的遊戲平台與後台。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>面向東南亞市場的新遊戲平台，前台與後台都要從零開始規劃。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>規劃平台架構、UI／UX 與互動邏輯，用 Axure 做原型；規劃營運與客服後台；盤點風險，把後台即時監測模組化；確認符合菲律賓 <button type="button" class="term" data-term="pagcor">PAGCOR</button> 法規。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>照專案時程交出設計稿文件，程式與美術順利接手。</p></div></div><p class="role"><b>我的角色</b>資深遊戲企劃，帶領企劃小組。</p><div class="wk-media few na"><figure class="shot main"><button type="button" class="zoom lite" data-src="img/combo-01.webp" data-cap="平台前台架構圖"><img src="img/combo-01.webp" alt="平台前台架構圖" width="1600" height="2309"></button><figcaption>平台前台架構圖</figcaption></figure><div class="wk-more"><h2 class="sub">更多畫面<small>共 1 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom lite" data-src="img/combo-02.webp" data-cap="後台功能架構圖"><img src="img/combo-02.webp" alt="後台功能架構圖" width="900" height="2866" loading="lazy"></button><figcaption>後台功能架構圖</figcaption></figure></div></div></div></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-lianhe"><small>上一頁</small>聯和科創</a><a class="next" href="#co-zero"><small>下一頁</small>Zerologix 零輯</a></nav></section><section class="view co pb" id="co-zero" data-title="Zerologix 零輯"><p class="crumb"><span>產品／專案經理</span><span>2023/11－2024/11</span></p><h1>Zerologix 零輯</h1><p class="pg-lead">負責把遊戲機制帶進投資交易平台。</p><h2 class="sub no-print">作品</h2><div class="wall no-print"><a class="card" href="#acy"><span class="thumb"><img src="img/acy-02.webp" alt="" width="1600" height="800" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>2023–2024</span></span><span class="c-name">ACY Verse</span><span class="c-line">把遊戲機制帶進外匯交易 App</span></span></a></div><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>遊戲化規劃</dt><dd>為投資交易 APP「ACY Verse」設計遊戲原型與遊戲循環，含快速競猜（大逃殺式漲跌預測）、預測未來（獎池競猜）、任務與成就、城市建設與角色收集。</dd></div><div><dt>獎勵與經濟設計</dt><dd>規劃 APP 內通貨與獎勵機制，讓交易行為與遊戲獎勵連動。</dd></div><div><dt>社群系統</dt><dd>規劃討論區、群組、個人分享板等社群功能。</dd></div><div><dt>用戶成長</dt><dd>新手導引、好友推薦、開戶獎勵、推薦抽獎與競賽活動，以及上線前的事前登錄網頁。</dd></div><div><dt>多級代理系統</dt><dd>完成 ACY 投資交易平台的 Multi-Level Affiliate（MLA，多級代理）與單級代理功能的完整設計與規劃。</dd></div><div><dt>跨國協作</dt><dd>規格與報告提供中英文版本，以 Confluence、Jira、Figma 與海外團隊同步需求。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#combo"><small>上一頁</small>COMBO 平台</a><a class="next" href="#acy"><small>下一頁</small>ACY Verse</a></nav></section><section class="view wk" id="acy" data-title="ACY Verse" data-co="co-zero"><div class="wk-top"><p class="crumb"><a href="#co-zero">Zerologix 零輯</a><span>2023–2024</span></p><h1>ACY Verse</h1><p class="pg-lead">把遊戲機制帶進外匯交易 App。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>投資交易 App 的門檻高，需要遊戲化的鼓勵與引導，讓使用者願意持續使用。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>為外匯交易 App 設計遊戲循環：快速競猜、獎池競猜、任務與成就、角色卡培育，讓交易行為與遊戲獎勵連動；規劃社群、新手導引與推薦機制，以及多級代理系統。規格與報告提供中英文版本，與海外團隊協作。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>專案時程照計畫進行，程式與美術都清楚各自的工項。</p></div></div><p class="role"><b>我的角色</b>產品／專案經理。</p><div class="wk-media few na"><figure class="shot main"><button type="button" class="zoom" data-src="img/acy-02.webp" data-cap="App 畫面：商城、新手導引、行情、每日挑戰"><img src="img/acy-02.webp" alt="App 畫面：商城、新手導引、行情、每日挑戰" width="1600" height="800"></button><figcaption>App 畫面：商城、新手導引、行情、每日挑戰</figcaption></figure><div class="wk-more"><h2 class="sub">更多畫面<small>共 3 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom" data-src="img/acy-01.webp" data-cap="角色卡設計"><img src="img/acy-01.webp" alt="角色卡設計" width="1372" height="572" loading="lazy"></button><figcaption>角色卡設計</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/acy-04.webp" data-cap="快速競猜流程圖（英文版）"><img src="img/acy-04.webp" alt="快速競猜流程圖（英文版）" width="1266" height="649" loading="lazy"></button><figcaption>快速競猜流程圖（英文版）</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/acy-03.webp" data-cap="商城介面設計稿"><img src="img/acy-03.webp" alt="商城介面設計稿" width="1107" height="1600" loading="lazy"></button><figcaption>商城介面設計稿</figcaption></figure></div></div></div></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-zero"><small>上一頁</small>Zerologix 零輯</a><a class="next" href="#co-future"><small>下一頁</small>未來軟體</a></nav></section><section class="view co pb" id="co-future" data-title="未來軟體"><p class="crumb"><span>專案主管</span><span>2023/6－2023/10</span></p><h1>未來軟體</h1><p class="pg-lead">負責捕魚 APP 與麻將 AI 兩條產品線。</p><h2 class="sub no-print">作品</h2><div class="wall no-print"><a class="card" href="#fishing"><span class="thumb"><img src="img/fishing-01.webp" alt="" width="1600" height="685" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>2023</span></span><span class="c-name">開心捕魚</span><span class="c-line">三個月內，把捕魚遊戲做成手機 App 上線</span></span></a></div><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>捕魚 APP 規劃</dt><dd>以 HTML5 捕魚遊戲為基底製作新手機 APP，完整規劃生命週期、金流數據、活動編排，以及看廣告領禮包、商城等系統。</dd></div><div><dt>美術與改版管理</dt><dd>開立美術需求並追蹤進度；主導既有娛樂城 APP 由 Q 版換成寫實風格的換皮改版。</dd></div><div><dt>麻將 AI 設計</dt><dd>廣東二人麻將與變體玩法「四季長春」的機器人 AI，含權值計算、手牌篩選與棄牌、碰槓聽胡判斷與強弱配置。</dd></div><div><dt>RTP 控制</dt><dd>以發牌牌型與殺放機制，讓麻將 AI 配合遊戲的 <button type="button" class="term" data-term="rtp">RTP</button> 目標。</dd></div><div><dt>測試流程</dt><dd>以 Jira 排定麻將 AI 的 QA 流程，追加玩家托管 AI 與大量數據模擬測試。</dd></div><div><dt>競品分析</dt><dd>分析多款市面遊戲的優缺點，提出專案層面的優化建議。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#acy"><small>上一頁</small>ACY Verse</a><a class="next" href="#fishing"><small>下一頁</small>開心捕魚</a></nav></section><section class="view wk" id="fishing" data-title="開心捕魚" data-co="co-future"><div class="wk-top"><p class="crumb"><a href="#co-future">未來軟體</a><span>2023</span></p><h1>開心捕魚</h1><p class="pg-lead">三個月內，把捕魚遊戲做成手機 App 上線。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>要在三個月內，以既有的部分美術圖素為基礎，把捕魚遊戲做成能上線的手機 App。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>以 HTML5 捕魚遊戲為基底，完整規劃生命週期、金流、活動編排、看廣告領禮包與商城；開立美術需求並追蹤進度；規劃營運、行銷、客服後台。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>三個月內上線。</p></div></div><p class="role"><b>我的角色</b>專案主管兼主企劃。</p><div class="wk-media few nb"><figure class="shot main"><button type="button" class="zoom" data-src="img/fishing-01.webp" data-cap="登入畫面"><img src="img/fishing-01.webp" alt="登入畫面" width="1600" height="685"></button><figcaption>登入畫面</figcaption></figure><div class="wk-more"><h2 class="sub">更多畫面<small>共 5 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom" data-src="img/fishing-02.webp" data-cap="選房：依場次分級"><img src="img/fishing-02.webp" alt="選房：依場次分級" width="1600" height="685" loading="lazy"></button><figcaption>選房：依場次分級</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/fishing-03.webp" data-cap="商城"><img src="img/fishing-03.webp" alt="商城" width="1600" height="685" loading="lazy"></button><figcaption>商城</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/fishing-04.webp" data-cap="背包"><img src="img/fishing-04.webp" alt="背包" width="1600" height="685" loading="lazy"></button><figcaption>背包</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/fishing-05.webp" data-cap="介面規劃稿"><img src="img/fishing-05.webp" alt="介面規劃稿" width="845" height="398" loading="lazy"></button><figcaption>介面規劃稿</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/fishing-06.webp" data-cap="功能進度追蹤表"><img src="img/fishing-06.webp" alt="功能進度追蹤表" width="845" height="435" loading="lazy"></button><figcaption>功能進度追蹤表</figcaption></figure></div></div></div></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-future"><small>上一頁</small>未來軟體</a><a class="next" href="#co-gameone"><small>下一頁</small>Gameone 智傲</a></nav></section><section class="view co pb" id="co-gameone" data-title="Gameone 智傲"><p class="crumb"><span>專案管理主管</span><span>2019/11－2023/5</span></p><h1>Gameone 智傲</h1><p class="pg-lead">專案管理主管／遊戲製作人／主企劃／主營運，同時負責自研遊戲開發與代理遊戲營運。</p><h2 class="sub no-print">作品</h2><div class="wall no-print"><a class="card" href="#alice"><span class="thumb"><img src="img/alice-cover.webp" alt="" width="1600" height="900" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>2022–2023</span></span><span class="c-name">魔幻愛麗絲</span><span class="c-line">類弓箭傳說的自研手遊，與香港童話改編 IP 聯名。從專案拆解到上架全程主導</span></span></a><a class="card" href="#fire"><span class="thumb"><img src="img/fire-01.webp" alt="" width="1600" height="901" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>2020</span></span><span class="c-name">火焰連擊（閃電老虎機）</span><span class="c-line">麻將遊戲裡的獨創 SLOT，上線後玩家反應熱烈</span></span></a><a class="card" href="#tonight"><span class="thumb"><img src="img/tonight-01.webp" alt="" width="749" height="418" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>2019–2023</span></span><span class="c-name">今晚打牌、台灣 16 張麻將</span><span class="c-line">把單一港式麻將改成多遊戲大廳，並寫出台灣 16 張麻將的完整規格</span></span></a></div><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>自研手遊【魔幻愛麗絲】</dt><dd>類弓箭傳說遊戲，從專案拆解到上架全程主導，涵蓋規格、關卡、怪物策略、數值與掉落機率；自製關卡編輯器，分擔程式工作量。</dd></div><div><dt>SLOT 遊戲【火焰連擊】</dt><dd>規劃玩法、表現、數值、機率與 <button type="button" class="term" data-term="jp">JP</button> 獎池；依玩家狀態建立多組 <button type="button" class="term" data-term="rtp">RTP</button> 機率表，並可切換。</dd></div><div><dt>麻將遊戲【今晚打牌】</dt><dd>主企劃與專案管理，完成台灣 16 張麻將的完整規則與麻將機器人 AI 設計。</dd></div><div><dt>資源調度</dt><dd>程式人力調往其他專案時，縮減次要規格、集中做核心玩法；3D 美術與音效人力有限時，改用現成素材並自行挑選，維持上架時程。</dd></div><div><dt>集團 SDK 與後台</dt><dd>規劃集團共用 <button type="button" class="term" data-term="sdk">SDK</button>（登入、儲值、客服回報），以及營運、行銷、客服三方後台的完整架構。</dd></div><div><dt>MMO 代理營運</dt><dd>多款 MMO（較知名為【火鳳燎原】【古惑仔M】）的主營運，負責活動規劃與社群經營；上市前預估留存與付費率，上線後追蹤數據並持續優化。</dd></div><div><dt>上線與行銷流程</dt><dd>建立新遊戲上線前後的工作流程（封測、事前登錄、粉絲團、新聞稿、KOL 合作、廣告素材、虛寶卡），並替營運與客服人員撰寫說明書、舉辦說明會。</dd></div><div><dt>新遊戲提案</dt><dd>提出多款新遊戲企劃草案，含休閒、放置型，以及傳統遊戲結合 NFT 概念的提案。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#fishing"><small>上一頁</small>開心捕魚</a><a class="next" href="#alice"><small>下一頁</small>魔幻愛麗絲</a></nav></section><section class="view wk" id="alice" data-title="魔幻愛麗絲" data-co="co-gameone"><div class="wk-top"><p class="crumb"><a href="#co-gameone">Gameone 智傲</a><span>2022–2023</span></p><h1>魔幻愛麗絲</h1><p class="pg-lead">類弓箭傳說的自研手遊，與香港童話改編 IP 聯名。從專案拆解到上架全程主導。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>開發途中程式人力調往其他專案，3D 美術與音效人力也有限，上架時程不變。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>砍掉次要規格、集中做核心玩法；美術與音樂音效改買現成素材並親自挑選；自己規劃關卡編輯器，讓關卡與數值調整不占程式工時。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>照原時程上架。關卡編輯器還做得出彈幕關卡。</p></div></div><p class="role"><b>我的角色</b>主企劃兼專案負責人：遊戲風格、功能與數值、關卡與怪物、掉落機率、美術需求，以及營運、行銷、客服後台。</p><div class="wk-media few na"><figure class="shot main"><button type="button" class="zoom" data-src="img/alice-cover.webp" data-cap="上市版本：標題、戰鬥、商城、每日簽到"><img src="img/alice-cover.webp" alt="上市版本：標題、戰鬥、商城、每日簽到" width="1600" height="900"></button><figcaption>上市版本：標題、戰鬥、商城、每日簽到</figcaption></figure><div class="wk-more"><h2 class="sub">更多畫面<small>共 4 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom lite" data-src="img/alice-07.webp" data-cap="關卡編輯器：關卡、怪物、彈幕都在這裡調"><img src="img/alice-07.webp" alt="關卡編輯器：關卡、怪物、彈幕都在這裡調" width="573" height="501" loading="lazy"></button><figcaption>關卡編輯器：關卡、怪物、彈幕都在這裡調</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/alice-08.webp" data-cap="用關卡編輯器做出來的彈幕關卡"><img src="img/alice-08.webp" alt="用關卡編輯器做出來的彈幕關卡" width="1200" height="540" loading="lazy"></button><figcaption>用關卡編輯器做出來的彈幕關卡</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/alice-05.webp" data-cap="每日任務"><img src="img/alice-05.webp" alt="每日任務" width="685" height="1600" loading="lazy"></button><figcaption>每日任務</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/alice-06.webp" data-cap="首儲禮包"><img src="img/alice-06.webp" alt="首儲禮包" width="685" height="1600" loading="lazy"></button><figcaption>首儲禮包</figcaption></figure></div></div></div></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-gameone"><small>上一頁</small>Gameone 智傲</a><a class="next" href="#fire"><small>下一頁</small>火焰連擊（閃電老虎機）</a></nav></section><section class="view wk" id="fire" data-title="火焰連擊（閃電老虎機）" data-co="co-gameone"><div class="wk-top"><p class="crumb"><a href="#co-gameone">Gameone 智傲</a><span>2020</span></p><h1>火焰連擊（閃電老虎機）</h1><p class="pg-lead">麻將遊戲裡的獨創 SLOT，上線後玩家反應熱烈。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>團隊第一次做 SLOT，規格書要寫得夠細，也要讓第一次接觸的人看得懂。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>獨立企劃並撰寫完整規格：遊戲規則與流程圖、依玩家狀態切換的多組 <button type="button" class="term" data-term="rtp">RTP</button> 機率表（含新手保護）、<button type="button" class="term" data-term="jp">JP</button> 獎池、後端風控設定，以及美術風格、示意圖與動畫演出需求。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>上線後玩家反應熱烈，也有效回收遊戲內貨幣。</p></div></div><p class="role"><b>我的角色</b>主企劃兼專案負責人。</p><div class="wk-media few na"><figure class="shot main"><button type="button" class="zoom" data-src="img/fire-01.webp" data-cap="上線宣傳圖"><img src="img/fire-01.webp" alt="上線宣傳圖" width="1600" height="901"></button><figcaption>上線宣傳圖</figcaption></figure><div class="wk-more"><h2 class="sub">更多畫面<small>共 3 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom lite" data-src="img/fire-02.webp" data-cap="規格總表：系統、數值曲線、機率、後台各項怎麼定"><img src="img/fire-02.webp" alt="規格總表：系統、數值曲線、機率、後台各項怎麼定" width="587" height="741" loading="lazy"></button><figcaption>規格總表：系統、數值曲線、機率、後台各項怎麼定</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/fire-03.webp" data-cap="遊戲規則：滾輪、圖騰與賠率"><img src="img/fire-03.webp" alt="遊戲規則：滾輪、圖騰與賠率" width="698" height="519" loading="lazy"></button><figcaption>遊戲規則：滾輪、圖騰與賠率</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/fire-04.webp" data-cap="遊戲流程圖"><img src="img/fire-04.webp" alt="遊戲流程圖" width="1133" height="455" loading="lazy"></button><figcaption>遊戲流程圖</figcaption></figure></div></div></div></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#alice"><small>上一頁</small>魔幻愛麗絲</a><a class="next" href="#tonight"><small>下一頁</small>今晚打牌、台灣 16 張麻將</a></nav></section><section class="view wk" id="tonight" data-title="今晚打牌、台灣 16 張麻將" data-co="co-gameone"><div class="wk-top"><p class="crumb"><a href="#co-gameone">Gameone 智傲</a><span>2019–2023</span></p><h1>今晚打牌、台灣 16 張麻將</h1><p class="pg-lead">把單一港式麻將改成多遊戲大廳，並寫出台灣 16 張麻將的完整規格。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>原本只有港式麻將一款遊戲。要進台灣市場，但台灣 16 張麻將的地方規則多，找不到統一版本。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>把單一遊戲改成多遊戲大廳（<button type="button" class="term" data-term="aio">All in One</button>）；把上家打牌下家不能明槓、搬風抓位、花牌算台這類細則，歸納成程式能照著做的完整規格；另外設計麻將機器人 AI。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>準時上線並穩定營運。</p></div></div><p class="role"><b>我的角色</b>主企劃與專案管理。</p><div class="wk-media few na"><figure class="shot main"><button type="button" class="zoom" data-src="img/tonight-01.webp" data-cap="今晚打牌主視覺"><img src="img/tonight-01.webp" alt="今晚打牌主視覺" width="749" height="418"></button><figcaption>今晚打牌主視覺</figcaption></figure><div class="wk-more"><h2 class="sub">更多畫面<small>共 4 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom" data-src="img/tonight-02.webp" data-cap="台式 16 張麻將上線宣傳圖"><img src="img/tonight-02.webp" alt="台式 16 張麻將上線宣傳圖" width="753" height="345" loading="lazy"></button><figcaption>台式 16 張麻將上線宣傳圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/tonight-03.webp" data-cap="多遊戲大廳規劃稿"><img src="img/tonight-03.webp" alt="多遊戲大廳規劃稿" width="750" height="431" loading="lazy"></button><figcaption>多遊戲大廳規劃稿</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/tonight-04.webp" data-cap="台灣 16 張麻將規格（節錄）：名詞與流程定義"><img src="img/tonight-04.webp" alt="台灣 16 張麻將規格（節錄）：名詞與流程定義" width="1019" height="405" loading="lazy"></button><figcaption>台灣 16 張麻將規格（節錄）：名詞與流程定義</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/tonight-05.webp" data-cap="台灣 16 張麻將規格（節錄）：搬風抓位"><img src="img/tonight-05.webp" alt="台灣 16 張麻將規格（節錄）：搬風抓位" width="1019" height="356" loading="lazy"></button><figcaption>台灣 16 張麻將規格（節錄）：搬風抓位</figcaption></figure></div></div></div></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#fire"><small>上一頁</small>火焰連擊（閃電老虎機）</a><a class="next" href="#co-chili"><small>下一頁</small>紅心辣椒</a></nav></section><section class="view co pb" id="co-chili" data-title="紅心辣椒"><p class="crumb"><span>專案主管</span><span>2019/1－2019/11</span></p><h1>紅心辣椒</h1><p class="pg-lead">負責休閒博奕手遊「哇沙米娛樂城」的上線與營運。</p><h2 class="sub no-print">作品</h2><div class="wall no-print"><a class="card" href="#wasabi"><span class="thumb"><img src="img/wasabi-cover.webp" alt="" width="1600" height="700" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>2019</span></span><span class="c-name">哇沙米娛樂城</span><span class="c-line">日韓系美術加萌寵代打的休閒博奕手遊，照時程上線</span></span></a></div><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>專案管理</dt><dd>控管專案時程、調派人力，追蹤各部門進度並每週向主管會報。</dd></div><div><dt>遊戲規劃</dt><dd>撰寫與審核各遊戲機制的企劃文件，編輯與調整遊戲數值。</dd></div><div><dt>後台對接</dt><dd>比對原廠與自家後台的架構與資料格式，規劃串接方式，並管理 iOS／Android 雙平台後台。</dd></div><div><dt>美術管理</dt><dd>主打日韓系美術與萌寵系統，提出美術需求並把關成品品質與進度。</dd></div><div><dt>營運與行銷</dt><dd>提案營運與行銷活動並追蹤成效。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#tonight"><small>上一頁</small>今晚打牌、台灣 16 張麻將</a><a class="next" href="#wasabi"><small>下一頁</small>哇沙米娛樂城</a></nav></section><section class="view wk" id="wasabi" data-title="哇沙米娛樂城" data-co="co-chili"><div class="wk-top"><p class="crumb"><a href="#co-chili">紅心辣椒</a><span>2019</span></p><h1>哇沙米娛樂城</h1><p class="pg-lead">日韓系美術加萌寵代打的休閒博奕手遊，照時程上線。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>休閒博奕手遊的競品很多，要跟市場做出區隔，並在時程內上線。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>主打日韓系美術風格，加入萌寵代打與培育機制。控管時程與人力、撰寫與審核各機制的企劃文件、調整數值、開立美術需求並把關品質，上線後提案營運與行銷活動。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>在專案時程內上線，遊戲機制穩定。</p></div></div><p class="role"><b>我的角色</b>專案主管。</p><div class="wk-media few na"><figure class="shot main"><button type="button" class="zoom" data-src="img/wasabi-cover.webp" data-cap="上線時的商店圖：萌寵代打、技能、免費遊戲、經典機台"><img src="img/wasabi-cover.webp" alt="上線時的商店圖：萌寵代打、技能、免費遊戲、經典機台" width="1600" height="700"></button><figcaption>上線時的商店圖：萌寵代打、技能、免費遊戲、經典機台</figcaption></figure><div class="wk-more"><h2 class="sub">更多畫面<small>共 1 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom lite" data-src="img/wasabi-01.webp" data-cap="專案時程表：功能、美術與各款機台的製作排程"><img src="img/wasabi-01.webp" alt="專案時程表：功能、美術與各款機台的製作排程" width="1429" height="932" loading="lazy"></button><figcaption>專案時程表：功能、美術與各款機台的製作排程</figcaption></figure></div></div></div></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-chili"><small>上一頁</small>紅心辣椒</a><a class="next" href="#co-up"><small>下一頁</small>向上國際</a></nav></section><section class="view co pb" id="co-up" data-title="向上國際"><p class="crumb"><span>遊戲企劃</span><span>2018/7－2018/12</span></p><h1>向上國際</h1><p class="pg-lead">SLOT 機台開發企劃，負責外銷歐美、港澳、東南亞的實體拉霸機台。</p><h2 class="sub no-print">作品</h2><div class="wall no-print"><a class="card" href="#dragon"><span class="thumb"><img src="img/dragon-cover.webp" alt="" width="1600" height="900" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>2018</span></span><span class="c-name">龍神 SLOT</span><span class="c-line">主攻歐美市場的中國風實體 SLOT 機台，完成後送 GLI 審核</span></span></a></div><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>機台遊戲規劃</dt><dd>撰寫 SLOT 機台「龍神」的研發規格書，並繪製完整遊戲流程圖。</dd></div><div><dt>表現設計</dt><dd>構思角色與輪帶的表現模式。</dd></div><div><dt>彩金規劃</dt><dd>撰寫機台彩金（Jackpot）規格書。</dd></div><div><dt>機台功能</dt><dd>規劃進出幣流程與後台操作功能。</dd></div><div><dt>國際規範研究</dt><dd>研讀 <button type="button" class="term" data-term="gli">GLI</button>-11 博弈設備標準與 SAS 機台通訊協定，作為機台設計依據。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#wasabi"><small>上一頁</small>哇沙米娛樂城</a><a class="next" href="#dragon"><small>下一頁</small>龍神 SLOT</a></nav></section><section class="view wk" id="dragon" data-title="龍神 SLOT" data-co="co-up"><div class="wk-top"><p class="crumb"><a href="#co-up">向上國際</a><span>2018</span></p><h1>龍神 SLOT</h1><p class="pg-lead">主攻歐美市場的中國風實體 SLOT 機台，完成後送 GLI 審核。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>實體 SLOT 機台要出口歐美，完成後得送 <button type="button" class="term" data-term="gli">GLI</button> 審核，遊戲邏輯必須完整、正確。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>撰寫規格書與完整流程圖（主遊戲、FEVER GAME、RESPIN、<button type="button" class="term" data-term="jp">JP</button> 收集），規劃角色與輪帶的表現方式、進出幣與後台操作功能，並確認美術和程式對規格的理解一致。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>在專案時程內完成，送交 GLI 審核。</p></div></div><p class="role"><b>我的角色</b>SLOT 機台開發企劃。</p><div class="wk-media few na"><figure class="shot main"><button type="button" class="zoom" data-src="img/dragon-01.webp" data-cap="主遊戲報獎畫面"><img src="img/dragon-01.webp" alt="主遊戲報獎畫面" width="562" height="659"></button><figcaption>主遊戲報獎畫面</figcaption></figure><div class="wk-more"><h2 class="sub">更多畫面<small>共 3 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom" data-src="img/dragon-02.webp" data-cap="FEVER GAME：收集圖騰與 JP"><img src="img/dragon-02.webp" alt="FEVER GAME：收集圖騰與 JP" width="553" height="659" loading="lazy"></button><figcaption>FEVER GAME：收集圖騰與 JP</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/dragon-03.webp" data-cap="主遊戲流程圖"><img src="img/dragon-03.webp" alt="主遊戲流程圖" width="1600" height="1053" loading="lazy"></button><figcaption>主遊戲流程圖</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/dragon-04.webp" data-cap="FEVER GAME 流程圖"><img src="img/dragon-04.webp" alt="FEVER GAME 流程圖" width="1378" height="1700" loading="lazy"></button><figcaption>FEVER GAME 流程圖</figcaption></figure></div></div></div></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-up"><small>上一頁</small>向上國際</a><a class="next" href="#co-igs"><small>下一頁</small>鈊象電子</a></nav></section><section class="view co pb" id="co-igs" data-title="鈊象電子"><p class="crumb"><span>遊戲企劃</span><span>2015/12－2018/6</span></p><h1>鈊象電子</h1><p class="pg-lead">先在 <button type="button" class="term" data-term="sdk">SDK</button> 組擔任企劃，之後轉到麻將明星 3 缺 1 組，擔任 <button type="button" class="term" data-term="aio">All in One</button> 版本主企劃。</p><h2 class="sub no-print">作品</h2><div class="wall no-print"><a class="card" href="#aio"><span class="thumb"><img src="img/aio-01.webp" alt="" width="698" height="393" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>2016–2018</span></span><span class="c-name">明星 3 缺 1 All in One</span><span class="c-line">把 20 多款麻將、撲克、SLOT App 整合成單一 App，2017 年 2 月上線</span></span></a></div><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>All in One 整合</dt><dd>把明星 3 缺 1 等 20 餘款麻將、撲克、SLOT App 整合成單一 App 的主力企劃；2017 年 2 月上線並穩定營運，之後成為女王、海神、血流成河等新遊戲的共用平台。</dd></div><div><dt>AIO 後續功能</dt><dd>VIP（星級）制度、天團（公會）的金庫、寶庫與匯款交易、麻將競技模式（含獎勵與收支試算）、鑽石商城。</dd></div><div><dt>SDK 與監控平台</dt><dd>替集團所有遊戲串接共用功能（登入、儲值、問題回報），並規劃 Vigor 警示系統與開發者監控平台。</dd></div><div><dt>滿貫大亨</dt><dd>兼任平台企劃，主導行動版轉電腦版的規格與時程，並規劃數據分析與監測工具。</dd></div><div><dt>上線流程</dt><dd>規格說明會、送品檢、控管上線時程，並替客服撰寫規格說明書。</dd></div><div><dt>新遊戲提案</dt><dd>二人麻將、小瑪莉等企劃書，以及多款休閒遊戲提案。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#dragon"><small>上一頁</small>龍神 SLOT</a><a class="next" href="#aio"><small>下一頁</small>明星 3 缺 1 All in One</a></nav></section><section class="view wk" id="aio" data-title="明星 3 缺 1 All in One" data-co="co-igs"><div class="wk-top"><p class="crumb"><a href="#co-igs">鈊象電子</a><span>2016–2018</span></p><h1>明星 3 缺 1 All in One</h1><p class="pg-lead">把 20 多款麻將、撲克、SLOT App 整合成單一 App，2017 年 2 月上線。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>20 多款 App 各自上架，維護不易，活動難以連動，新遊戲也很難推薦給既有玩家。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>擔任整合版的主力企劃：規劃大廳與各館入口、整理各款遊戲的邏輯，確保程式與美術正確理解需求。上線後持續提案新功能，包括 VIP 制度、天團（公會）、競技場與鑽石商城。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>2017 年 2 月準時上線並穩定營運。之後的新遊戲（女王、海神、血流成河）直接在這個平台上推出。</p></div></div><p class="role"><b>我的角色</b><button type="button" class="term" data-term="aio">All in One</button> 版本主力企劃。</p><div class="wk-media few nb"><figure class="shot main"><button type="button" class="zoom" data-src="img/aio-01.webp" data-cap="整合後的大廳：麻將、撲克、SLOT 都在同一個 App 裡"><img src="img/aio-01.webp" alt="整合後的大廳：麻將、撲克、SLOT 都在同一個 App 裡" width="698" height="393"></button><figcaption>整合後的大廳：麻將、撲克、SLOT 都在同一個 App 裡</figcaption></figure><div class="wk-more"><h2 class="sub">更多畫面<small>共 6 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom" data-src="img/aio-04.webp" data-cap="大廳整合規劃稿：各款遊戲怎麼分館"><img src="img/aio-04.webp" alt="大廳整合規劃稿：各款遊戲怎麼分館" width="670" height="376" loading="lazy"></button><figcaption>大廳整合規劃稿：各款遊戲怎麼分館</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/aio-05.webp" data-cap="大廳規劃稿：馬上玩與分館入口"><img src="img/aio-05.webp" alt="大廳規劃稿：馬上玩與分館入口" width="669" height="376" loading="lazy"></button><figcaption>大廳規劃稿：馬上玩與分館入口</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/aio-02.webp" data-cap="VIP 商城"><img src="img/aio-02.webp" alt="VIP 商城" width="1136" height="640" loading="lazy"></button><figcaption>VIP 商城</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/aio-03.webp" data-cap="寶箱開啟演出"><img src="img/aio-03.webp" alt="寶箱開啟演出" width="1280" height="720" loading="lazy"></button><figcaption>寶箱開啟演出</figcaption></figure><figure class="shot"><button type="button" class="zoom lite" data-src="img/aio-06.webp" data-cap="競技場流程圖"><img src="img/aio-06.webp" alt="競技場流程圖" width="749" height="417" loading="lazy"></button><figcaption>競技場流程圖</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/aio-07.webp" data-cap="競技場介面規劃"><img src="img/aio-07.webp" alt="競技場介面規劃" width="704" height="434" loading="lazy"></button><figcaption>競技場介面規劃</figcaption></figure></div></div></div></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-igs"><small>上一頁</small>鈊象電子</a><a class="next" href="#co-saint"><small>下一頁</small>聖工坊</a></nav></section><section class="view co pb" id="co-saint" data-title="聖工坊"><p class="crumb"><span>遊戲企劃師</span><span>2015/3－2015/9</span></p><h1>聖工坊</h1><p class="pg-lead">在小型團隊裡負責遊戲劇本、新案提案與自製桌遊。</p><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>劇本主筆</dt><dd>撰寫遊戲「時空臨界點」的劇情與劇情文檔。</dd></div><div><dt>新案提案</dt><dd>提出十餘份遊戲與 App 提案（物理遊戲、模擬遊戲、教育遊戲、企業內訓平台等），每份都附商業模式。</dd></div><div><dt>平台研究</dt><dd>研究 Duolingo 等遊戲化學習案例與實況直播平台，提出延伸玩法與雛型。</dd></div><div><dt>桌遊製作</dt><dd>自製教育型桌遊「資產大富翁」。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#aio"><small>上一頁</small>明星 3 缺 1 All in One</a><a class="next" href="#co-huaxing"><small>下一頁</small>華興補習班</a></nav></section><section class="view co" id="co-huaxing" data-title="華興補習班"><p class="crumb"><span>訓育組組長</span><span>2013/9－2014/10</span></p><h1>華興補習班</h1><p class="pg-lead">負責補習班日常營運與教學。</p><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>人事與場地</dt><dd>排班、人力調度與教室場地控管。</dd></div><div><dt>學生與家長</dt><dd>處理學生事務，與家長溝通學習狀況。</dd></div><div><dt>數學授課</dt><dd>上台教國中數學，並使用命題系統出題。</dd></div><div><dt>教育資訊</dt><dd>整理第一手升學與教育資訊，提供給學生與家長。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-saint"><small>上一頁</small>聖工坊</a><a class="next" href="#co-mobili"><small>下一頁</small>魔比力行動遊戲工作室</a></nav></section><section class="view co" id="co-mobili" data-title="魔比力行動遊戲工作室"><p class="crumb"><span>概念企劃師</span><span>2012/6－2013/9</span></p><h1>魔比力行動遊戲工作室</h1><p class="pg-lead">參與三款手機遊戲的企劃。</p><h2 class="sub">得獎與推薦<small>點圖放大</small></h2><div class="thumbs big"><figure class="shot"><button type="button" class="zoom" data-src="img/mobili-01.webp" data-cap="CCMG Award 2013 手機遊戲 APP 大賽二獎：Bubba the Blowfish 與 Absolute Instant（A.i）"><img src="img/mobili-01.webp" alt="CCMG Award 2013 手機遊戲 APP 大賽二獎：Bubba the Blowfish 與 Absolute Instant（A.i）" width="1600" height="1200" loading="lazy"></button><figcaption>CCMG Award 2013 手機遊戲 APP 大賽二獎：Bubba the Blowfish 與 Absolute Instant（A.i）</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/mobili-02.webp" data-cap="Absolute Instant（A.i）登上 App Store 的 New and Noteworthy 與 What&#x27;s Hot"><img src="img/mobili-02.webp" alt="Absolute Instant（A.i）登上 App Store 的 New and Noteworthy 與 What&#x27;s Hot" width="960" height="718" loading="lazy"></button><figcaption>Absolute Instant（A.i）登上 App Store 的 New and Noteworthy 與 What&#x27;s Hot</figcaption></figure></div><h2 class="sub">工作內容</h2><dl class="duty"><div><dt>射擊遊戲「A.i」</dt><dd>負責遊戲性構思、故事主線、機體設定與收費機制研究，並企劃 1.5 版改版。獲 CCMG Award 2013 手機遊戲 APP 大賽二獎，並登上 App Store 的 New and Noteworthy 與 What&#x27;s Hot。</dd></div><div><dt>陀螺儀遊戲「Bubba the Blowfish」</dt><dd>關卡設計與關卡設定檔、新手教學、成就與商城道具規劃。獲 CCMG Award 2013 手機遊戲 APP 大賽二獎。</dd></div><div><dt>寶石方塊遊戲</dt><dd>玩法與關卡企劃。</dd></div><div><dt>競品研究</dt><dd>整理射擊遊戲、東方系列等競品心得，作為設計依據。</dd></div></dl><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-huaxing"><small>上一頁</small>華興補習班</a><a class="next" href="#ways"><small>下一頁</small>我怎麼用 AI 工作</a></nav></section><section class="view" id="ways" data-title="我怎麼用 AI 工作">
+    <h1>我怎麼用 AI 工作</h1>
+    <p class="pg-lead">AI 時代的企劃，最重要的是將需求說清楚、把規則想透徹的能力。</p>
+    <div class="flow f6" role="list">
+      <div class="step s-in" role="listitem"><b>需求</b><p>玩法構想，業務與客戶的需求</p></div><span class="arr" aria-hidden="true"></span>
+      <div class="step" role="listitem"><b>規格書</b><p>寫成網頁版，用 GitHub 管理版本</p></div><span class="arr" aria-hidden="true"></span>
+      <div class="step" role="listitem"><b>模擬器</b><p>用 Claude Code、Codex 把規格做成能操作的模擬器</p></div><span class="arr" aria-hidden="true"></span>
+      <div class="step" role="listitem"><b>驗算</b><p>自動大量模擬，核對 RTP 與帳目</p></div><span class="arr" aria-hidden="true"></span>
+      <div class="step" role="listitem"><b>實際操作</b><p>主管、程式、美術直接操作，對齊細節</p></div><span class="arr" aria-hidden="true"></span>
+      <div class="step s-out" role="listitem"><b>交付</b><p>規格書、模擬器、驗算工具一起交給開發</p></div>
+      <p class="loop">驗算或操作時發現問題，就回頭改規格；規格書與模擬器同步更新</p>
+    </div>
+    <div class="ways">
+      <ul><li><h3>把需求說清楚</h3><p>規格書做成網頁版、用 GitHub 管理版本。程式、美術、主管看的是同一份，改了哪裡一查就知道。</p></li><li><h3>把規則想透徹</h3><p>規格寫完就做成模擬器，大量模擬驗算 RTP 和帳目，開工前先把問題找出來。</p></li><li><h3>審核 AI 的產出</h3><p>實作交給 Claude Code、Codex，概念圖、音樂音效交給生成工具；我負責看出哪裡不對、決定下一步要求什麼。</p></li></ul>
+    </div>
+    <h2 class="sub no-print">用這套方法做出來的</h2>
+    <div class="wall no-print"><a class="card" href="#pusher"><span class="thumb"><img src="img/pusher-cover.webp" alt="" width="1600" height="900" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>現職街機公司</span></span><span class="c-name">捕魚 × 實體推幣複合機台</span><span class="c-line">實體推幣機結合螢幕捕魚玩法的複合街機。規格書、整機模擬器、算法驗算工具一起交付</span></span></a><a class="card" href="#platform"><span class="thumb"><img src="img/platform-01.webp" alt="" width="1600" height="900" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>現職街機公司</span></span><span class="c-name">街機遠端遊玩平台</span><span class="c-line">玩家用手機遠端玩店裡的實體機台。四種角色同畫面連動的規格模擬器</span></span></a><a class="card" href="#forge"><span class="thumb"><img src="img/forge-01.webp" alt="" width="1080" height="1920" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>提案作品</span></span><span class="c-name">鍛造大師</span><span class="c-line">街機提案：接委託、磨劍、敲等級、交貨。企劃、美術、音樂到程式都用 AI 協作，做成完整可玩的遊戲</span></span></a><a class="card" href="#shmup"><span class="thumb"><img src="img/shmup-tile.webp" alt="" width="800" height="600" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>個人原型</span></span><span class="c-name">絕境孤航</span><span class="c-line">縱向捲軸射擊遊戲：五關五隻 BOSS、彈幕、劇情與副官對話，一個人用 AI 協作完成</span></span></a></div>
+    <nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#co-mobili"><small>上一頁</small>魔比力行動遊戲工作室</a><a class="next" href="#lab"><small>下一頁</small>提案與個人原型</a></nav>
+  </section><section class="view" id="lab" data-title="提案與個人原型">
+    <h1>提案與個人原型</h1>
+    <p class="pg-lead">公司專案之外，用 AI 從頭做到能玩的兩款遊戲。</p>
+    <h2 class="sub no-print">作品</h2>
+    <div class="wall no-print"><a class="card" href="#forge"><span class="thumb"><img src="img/forge-01.webp" alt="" width="1080" height="1920" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>提案作品</span></span><span class="c-name">鍛造大師</span><span class="c-line">街機提案：接委託、磨劍、敲等級、交貨。企劃、美術、音樂到程式都用 AI 協作，做成完整可玩的遊戲</span></span></a><a class="card" href="#shmup"><span class="thumb"><img src="img/shmup-tile.webp" alt="" width="800" height="600" loading="lazy"></span><span class="c-txt"><span class="c-meta"><span>個人原型</span></span><span class="c-name">絕境孤航</span><span class="c-line">縱向捲軸射擊遊戲：五關五隻 BOSS、彈幕、劇情與副官對話，一個人用 AI 協作完成</span></span></a></div>
+    <nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#ways"><small>上一頁</small>我怎麼用 AI 工作</a><a class="next" href="#forge"><small>下一頁</small>鍛造大師</a></nav>
+  </section><section class="view wk" id="forge" data-title="鍛造大師" data-co="lab"><div class="wk-top"><p class="crumb"><a href="#lab">提案與個人原型</a><span>提案作品</span></p><h1>鍛造大師</h1><p class="pg-lead">街機提案：接委託、磨劍、敲等級、交貨。企劃、美術、音樂到程式都用 AI 協作，做成完整可玩的遊戲。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>新機台的手感、節奏和獎勵，要實際玩過才知道，所以提案直接做成能玩的版本。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>從手感原型開始迭代。角色立繪、材質和音樂音效用 AI 生成；加入客人圖鑑、小故事、神兵榜，並用程式自動代打驗證數值。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>從 v0.1 迭代到 v0.30，完成可以從頭玩到尾的提案版本與導覽影片。</p></div></div><p class="role"><b>我的角色</b>玩法與數值設計、角色與台詞、美術方向、AI 協作實作。</p><figure class="shot main"><button type="button" class="zoom" data-src="img/forge-01.webp" data-cap="接單：精靈女王要一把「細細的、像月光一樣」的刺劍"><img src="img/forge-01.webp" alt="接單：精靈女王要一把「細細的、像月光一樣」的刺劍" width="1080" height="1920"></button><figcaption>接單：精靈女王要一把「細細的、像月光一樣」的刺劍</figcaption></figure></div><h2 class="sub">更多畫面<small>共 8 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom" data-src="img/forge-02.webp" data-cap="選委託：普通、高級、頂級三種價位"><img src="img/forge-02.webp" alt="選委託：普通、高級、頂級三種價位" width="1080" height="1920" loading="lazy"></button><figcaption>選委託：普通、高級、頂級三種價位</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-03.webp" data-cap="磨劍：照客人指定的造型，用砂輪把鐵坯磨出劍形"><img src="img/forge-03.webp" alt="磨劍：照客人指定的造型，用砂輪把鐵坯磨出劍形" width="1080" height="1920" loading="lazy"></button><figcaption>磨劍：照客人指定的造型，用砂輪把鐵坯磨出劍形</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-04.webp" data-cap="鐵砧強化：每敲一錘決定成敗，等級越高價值越高"><img src="img/forge-04.webp" alt="鐵砧強化：每敲一錘決定成敗，等級越高價值越高" width="1080" height="1920" loading="lazy"></button><figcaption>鐵砧強化：每敲一錘決定成敗，等級越高價值越高</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-05.webp" data-cap="交貨：客人依成品評價，給出星等與成交價"><img src="img/forge-05.webp" alt="交貨：客人依成品評價，給出星等與成交價" width="1080" height="1920" loading="lazy"></button><figcaption>交貨：客人依成品評價，給出星等與成交價</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-06.webp" data-cap="客人圖鑑：每位客人都有自己的委託台詞與反應"><img src="img/forge-06.webp" alt="客人圖鑑：每位客人都有自己的委託台詞與反應" width="1080" height="1920" loading="lazy"></button><figcaption>客人圖鑑：每位客人都有自己的委託台詞與反應</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-07.webp" data-cap="客人大圖與小故事：九尾狐"><img src="img/forge-07.webp" alt="客人大圖與小故事：九尾狐" width="1080" height="1920" loading="lazy"></button><figcaption>客人大圖與小故事：九尾狐</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-08.webp" data-cap="材質圖鑑：每種材質有自己的來歷與花紋"><img src="img/forge-08.webp" alt="材質圖鑑：每種材質有自己的來歷與花紋" width="1080" height="1920" loading="lazy"></button><figcaption>材質圖鑑：每種材質有自己的來歷與花紋</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/forge-09.webp" data-cap="神兵榜：記錄打出來的最高等級武器"><img src="img/forge-09.webp" alt="神兵榜：記錄打出來的最高等級武器" width="1080" height="1920" loading="lazy"></button><figcaption>神兵榜：記錄打出來的最高等級武器</figcaption></figure></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#lab"><small>上一頁</small>提案與個人原型</a><a class="next" href="#shmup"><small>下一頁</small>絕境孤航</a></nav></section><section class="view wk" id="shmup" data-title="絕境孤航" data-co="lab"><div class="wk-top"><p class="crumb"><a href="#lab">提案與個人原型</a><span>個人原型</span></p><h1>絕境孤航</h1><p class="pg-lead">縱向捲軸射擊遊戲：五關五隻 BOSS、彈幕、劇情與副官對話，一個人用 AI 協作完成。</p><div class="flow f3" role="list"><div class="step s-in" role="listitem"><b>問題</b><p>想驗證：不寫程式的企劃，能不能靠 AI 把一個射擊遊戲做到有完整關卡、BOSS 和劇情的程度。</p></div><span class="arr" aria-hidden="true"></span><div class="step" role="listitem"><b>做法</b><p>先用 AI 概念圖定出五隻 BOSS 的造型與世界觀，再拆成遊戲用的零件圖。彈幕、關卡節奏邊玩邊調；劇情用自己做的劇情編輯器改完直接匯入遊戲。</p></div><span class="arr" aria-hidden="true"></span><div class="step s-out" role="listitem"><b>成效</b><p>迭代 80 多版（v0.0.1 → v0.4.59），五關都能從頭玩到尾。</p></div></div><p class="role"><b>我的角色</b>關卡與 BOSS 設計、世界觀與台詞、美術方向、AI 協作實作。</p><div class="wk-media few na"><figure class="shot main"><button type="button" class="zoom" data-src="img/shmup-01.webp" data-cap="BOSS 概念圖：先用 AI 定出五隻 BOSS 的造型"><img src="img/shmup-01.webp" alt="BOSS 概念圖：先用 AI 定出五隻 BOSS 的造型" width="1600" height="469"></button><figcaption>BOSS 概念圖：先用 AI 定出五隻 BOSS 的造型</figcaption></figure><div class="wk-more"><h2 class="sub">更多畫面<small>共 4 張，點圖放大</small></h2><div class="thumbs"><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-02.webp" data-cap="做進遊戲後的五隻 BOSS 與稱號"><img src="img/shmup-02.webp" alt="做進遊戲後的五隻 BOSS 與稱號" width="1600" height="469" loading="lazy"></button><figcaption>做進遊戲後的五隻 BOSS 與稱號</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-03.webp" data-cap="標題畫面與難度選擇"><img src="img/shmup-03.webp" alt="標題畫面與難度選擇" width="1600" height="900" loading="lazy"></button><figcaption>標題畫面與難度選擇</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-04.webp" data-cap="道中：編隊敵機與彈幕"><img src="img/shmup-04.webp" alt="道中：編隊敵機與彈幕" width="1600" height="900" loading="lazy"></button><figcaption>道中：編隊敵機與彈幕</figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="img/shmup-05.webp" data-cap="劇情對話：副官立繪"><img src="img/shmup-05.webp" alt="劇情對話：副官立繪" width="1600" height="900" loading="lazy"></button><figcaption>劇情對話：副官立繪</figcaption></figure></div></div></div></div><nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="#forge"><small>上一頁</small>鍛造大師</a></nav></section>
+</main>
 </div>
 
-<section class="ways" id="ways" aria-labelledby="ways-t">
-  <div class="wrap">
-    <h2 id="ways-t">我怎麼用 AI 工作</h2>
-    <p class="ways-lead">AI 時代企劃最該練的不是寫程式，而是把需求說清楚、把規則想透徹。</p>
-    <ul><li><h3>規格先行</h3><p>規格書做成網頁版、用 GitHub 管理版本。程式、美術、主管看的是同一份，改了哪裡一查就知道。</p></li><li><h3>模擬器驗證</h3><p>規格寫完就做成能操作的模擬器，大量模擬驗算 RTP 和帳目，開工前先把問題找出來。</p></li><li><h3>多 AI 分工</h3><p>實作交給 Claude Code、Codex；概念圖、角色圖、音樂音效交給生圖和生成音樂的工具；我負責把需求說清楚、把規則想透。</p></li></ul>
+<!-- 右：細節蓋板 -->
+<div class="shade" id="shade" hidden></div>
+<aside class="pane" id="pane" role="dialog" aria-modal="true" aria-labelledby="pane-t" hidden>
+  <div class="pane-bar">
+    <h2 id="pane-t"></h2><span class="pane-n" id="pane-n"></span>
+    <button type="button" class="pane-btn" id="pane-prev" aria-label="上一張">‹</button>
+    <button type="button" class="pane-btn" id="pane-next" aria-label="下一張">›</button>
+    <button type="button" class="pane-btn pane-x">關閉</button>
   </div>
-</section>
-
-<footer class="wrap">
-  <p>公司專案的畫面中，部分數字、參數與名稱經過模糊處理，避免被直接照抄；版面、欄位與流程都保留原樣。</p>
-  <p>聯絡請透過 104 履歷。</p>
-</footer>
-
-<dialog id="lb" aria-label="放大檢視">
-  <div class="lb">
-    <div class="lb-stage">
-      <img id="lb-img" alt="">
-      <button type="button" class="lb-btn lb-prev" aria-label="上一張">‹</button>
-      <button type="button" class="lb-btn lb-next" aria-label="下一張">›</button>
-      <button type="button" class="lb-x" aria-label="關閉">×</button>
-    </div>
-    <p class="lb-bar"><span id="lb-cap"></span><span class="lb-n" id="lb-n"></span></p>
-  </div>
-</dialog>
+  <div class="pane-body" id="pane-body"></div>
+</aside>
+<div id="gloss" hidden><div data-term="rtp" data-title="RTP（返還率）"><p>Return to Player。玩家投入的分數，長期平均有多少比例會以獎勵回到玩家手上。例如 RTP 96%，代表長期平均每投入 100 分會回 96 分。</p><p>它同時決定營收和玩家的手感，是博弈類遊戲最核心的數字，也是驗算算法時主要在核對的對象。</p></div><div data-term="jp" data-title="JP（彩金）"><p>Jackpot。從每一次押注提撥一小部分累積起來的大獎，達成條件時一次發出。</p><p>規劃時要定提撥比例、起始金額與觸發條件，並確認它對整體 RTP 的影響。</p></div><div data-term="gli" data-title="GLI"><p>Gaming Laboratories International，國際博弈設備檢測實驗室。</p><p>實體機台要賣到許多國家或地區之前，必須先通過它的檢測，確認遊戲邏輯、機率與帳務符合標準（例如 GLI-11）。</p></div><div data-term="pagcor" data-title="PAGCOR"><p>Philippine Amusement and Gaming Corporation，菲律賓娛樂博彩公司，是菲律賓的博弈主管機關。</p><p>遊戲要在當地合法營運，必須符合它的規範。</p></div><div data-term="aio" data-title="All in One"><p>把原本各自獨立上架的多款 App 整合成一個 App：共用大廳、帳號與活動，玩家在同一個地方切換不同遊戲。</p></div><div data-term="sim" data-title="整機模擬器"><p>在電腦瀏覽器裡重現整台機台：實體機構、螢幕裡的遊戲、後台與帳務都能操作。</p><p>規格寫得對不對，直接玩一遍就看得出來；也能自動大量模擬，驗算機率與帳目。</p></div><div data-term="lane" data-title="泳道流程圖"><p>把流程依「誰負責」分成幾條並排的橫列（像游泳池的泳道），一眼看出每一步由哪個角色或哪個系統處理、在哪裡交接。</p></div><div data-term="sdk" data-title="SDK"><p>Software Development Kit。這裡指集團內所有遊戲共用的一套功能（登入、儲值、問題回報），每款遊戲接上去就能用，不必各自重做。</p></div></div>
 <script>
 (() => {
-  const lb = document.getElementById('lb'), im = document.getElementById('lb-img'),
-        cap = document.getElementById('lb-cap'), num = document.getElementById('lb-n');
-  let list = [], at = 0;
-  const show = i => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const views = $$('.view'), side = $('.side'), toggle = $('.nav-toggle');
+  const pane = $('#pane'), shade = $('#shade'), body = $('#pane-body'), title = $('#pane-t'),
+        num = $('#pane-n'), prev = $('#pane-prev'), next = $('#pane-next');
+  let list = [], at = 0, opener = null;
+
+  // 右側蓋板：圖片放大（同一頁的圖可以左右切換）、名詞說明
+  const openPane = (wide, from) => {
+    opener = from; pane.classList.toggle('wide', wide);
+    prev.hidden = next.hidden = num.hidden = !wide;
+    pane.hidden = shade.hidden = false; $('.pane-x').focus();
+  };
+  const closePane = () => {
+    if (pane.hidden) return;
+    pane.hidden = shade.hidden = true; body.textContent = '';
+    if (opener && opener.isConnected) opener.focus();
+  };
+  const showShot = i => {
     at = (i + list.length) % list.length;
-    const b = list[at];
-    im.src = b.dataset.src; im.alt = b.dataset.cap; cap.textContent = b.dataset.cap;
+    const b = list[at], fig = document.createElement('figure'), im = new Image(), cap = document.createElement('p');
+    fig.className = 'pane-stage' + (b.classList.contains('lite') ? ' lite' : '');
+    im.src = b.dataset.src; im.alt = b.dataset.cap; fig.append(im);
+    cap.className = 'pane-cap'; cap.textContent = b.dataset.cap;
+    body.replaceChildren(fig, cap); body.scrollTop = 0;
     num.textContent = (at + 1) + ' / ' + list.length;
+    prev.hidden = next.hidden = list.length < 2;
+  };
+  const showTerm = b => {
+    const g = $('#gloss [data-term="' + b.dataset.term + '"]');
+    if (!g) return;
+    title.textContent = g.dataset.title; body.innerHTML = g.innerHTML; openPane(false, b);
   };
   document.addEventListener('click', e => {
-    const b = e.target.closest('.zoom');
-    if (b) { list = [...b.closest('.case').querySelectorAll('.zoom')]; show(list.indexOf(b)); lb.showModal(); return; }
-    if (!lb.open) return;
-    if (e.target.closest('.lb-prev')) show(at - 1);
-    else if (e.target.closest('.lb-next')) show(at + 1);
-    else if (e.target.closest('.lb-x') || e.target === lb || e.target.classList.contains('lb-stage')) lb.close();
+    const z = e.target.closest('.zoom'), t = e.target.closest('.term');
+    if (z) {
+      const v = z.closest('.view');
+      list = $$('.zoom', v); title.textContent = v.dataset.title;
+      openPane(true, z); showShot(list.indexOf(z));
+    } else if (t) showTerm(t);
+    else if (e.target.closest('#pane-prev')) showShot(at - 1);
+    else if (e.target.closest('#pane-next')) showShot(at + 1);
+    else if (e.target.closest('.pane-x') || e.target === shade) closePane();
   });
   document.addEventListener('keydown', e => {
-    if (!lb.open) return;
-    if (e.key === 'ArrowLeft') show(at - 1);
-    if (e.key === 'ArrowRight') show(at + 1);
+    if (pane.hidden) return;
+    if (e.key === 'Escape') closePane();
+    else if (pane.classList.contains('wide') && e.key === 'ArrowLeft') showShot(at - 1);
+    else if (pane.classList.contains('wide') && e.key === 'ArrowRight') showShot(at + 1);
   });
+
+  // 側欄的作品清單：讀者用 > 鈕自己開關。自己開的不會被收起來；
+  // 沒動過的那一組，只在讀者正看那家公司或它的作品時展開。
+  const grps = $$('.n-grp[data-id]'); let cur = '';
+  const paint = () => grps.forEach(g => {
+    const here = g.dataset.id === cur;
+    if (!here && g.dataset.state === 'closed') g.dataset.state = '';
+    const open = g.dataset.state === 'open' || (here && g.dataset.state !== 'closed');
+    g.classList.toggle('is-open', open); $('.n-tog', g).setAttribute('aria-expanded', String(open));
+  });
+  side.addEventListener('click', e => {
+    const b = e.target.closest('.n-tog'); if (!b) return;
+    const g = b.closest('.n-grp'); g.dataset.state = g.classList.contains('is-open') ? 'closed' : 'open'; paint();
+  });
+
+  // 中間一次只顯示一頁；側欄標出現在在哪
+  const go = () => {
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1))) || views[0];
+    const v = el.closest('.view') || views[0];
+    views.forEach(x => x.classList.toggle('on', x === v));
+    $$('.side nav a').forEach(a => {
+      const id = a.getAttribute('href').slice(1);
+      a.classList.toggle('here', id === v.id);
+      a.classList.toggle('open', id === v.dataset.co);
+      if (id === v.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    cur = v.dataset.co || v.id; paint();
+    document.title = (v.id === 'home' ? '' : v.dataset.title + '｜') + '林煌耆｜遊戲企劃作品與經歷';
+    closePane(); side.classList.remove('nav-open'); toggle.setAttribute('aria-expanded', 'false');
+    if (el === v) scrollTo(0, 0); else el.scrollIntoView();
+  };
+  addEventListener('hashchange', go); go();
+
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(side.classList.toggle('nav-open')));
+  });
+
+  // 轉 PDF 或列印：圖片全部載入（每一頁由列印樣式全部展開）
+  const loadAll = () => $$('img[loading]').forEach(i => i.removeAttribute('loading'));
+  addEventListener('beforeprint', loadAll);
+  if (new URLSearchParams(location.search).has('print')) { document.documentElement.classList.remove('js'); loadAll(); }
 })();
 </script>
 </body>
