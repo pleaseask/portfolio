@@ -150,12 +150,12 @@ W['forge'] = ('鍛造大師', 'forge-01', '街機提案：接委託、磨劍、�
     [('forge-01', '接單：精靈女王要一把「細細的、像月光一樣」的刺劍'), ('forge-02', '選委託：普通、高級、頂級三種價位'), ('forge-03', '磨劍：照客人指定的造型，用砂輪把鐵坯磨出劍形'),
      ('forge-04', '鐵砧強化：每敲一錘決定成敗，等級越高價值越高'), ('forge-05', '交貨：客人依成品評價，給出星等與成交價'), ('forge-06', '客人圖鑑：每位客人都有自己的委託台詞與反應'),
      ('forge-07', '客人大圖與小故事：九尾狐'), ('forge-08', '材質圖鑑：每種材質有自己的來歷與花紋'), ('forge-09', '神兵榜：記錄打出來的最高等級武器')])
-W['shmup'] = ('絕境孤航', 'shmup-tile', '縱向捲軸射擊遊戲：五關五隻 BOSS、彈幕、劇情與副官對話，一個人用 AI 協作完成', '個人原型', [
+W['shmup'] = ('絕境孤航', 'shmup-tile', '縱向捲軸射擊遊戲：多關卡、每關一隻 BOSS，有彈幕、劇情與副官對話，一個人用 AI 協作完成', '個人原型', [
     ('問題', '想驗證：不寫程式的企劃，能不能靠 AI 把一個射擊遊戲做到有完整關卡、BOSS 和劇情的程度。'),
-    ('做法', '先用 AI 概念圖定出五隻 BOSS 的造型與世界觀，再拆成遊戲用的零件圖。彈幕、關卡節奏邊玩邊調；劇情用自己做的劇情編輯器改完直接匯入遊戲。'),
-    ('成效', '迭代 80 多版（v0.0.1 → v0.4.59），五關都能從頭玩到尾。'),
+    ('做法', '先用 AI 概念圖定出 BOSS 的造型與世界觀，再拆成遊戲用的零件圖。彈幕、關卡節奏邊玩邊調；劇情用自己做的劇情編輯器改完直接匯入遊戲。'),
+    ('成效', '已迭代 80 多版，每一關都能從頭玩到尾，並持續增加關卡與 BOSS。'),
     ('角色', '關卡與 BOSS 設計、世界觀與台詞、美術方向、AI 協作實作。')],
-    [('shmup-01', 'BOSS 概念圖：先用 AI 定出五隻 BOSS 的造型'), ('shmup-02', '做進遊戲後的五隻 BOSS 與稱號'), ('shmup-03', '標題畫面與難度選擇'), ('shmup-04', '道中：編隊敵機與彈幕'), ('shmup-05', '劇情對話：副官立繪')])
+    [('shmup-01', 'BOSS 概念圖：先用 AI 定出 BOSS 的造型'), ('shmup-02', '做進遊戲後的 BOSS 與稱號'), ('shmup-03', '標題畫面與難度選擇'), ('shmup-04', '道中：編隊敵機與彈幕'), ('shmup-05', '劇情對話：副官立繪')])
 
 # ── 公司（新到舊）──
 # (id, 名稱, 期間, 職稱, 一句話, 工作內容［履歷寫法］, 作品)
@@ -239,7 +239,9 @@ NAVNAME = {'co-mobili': '魔比力工作室'}  # 側欄用的短名稱
 # 公司頁的附圖（得獎、推薦）
 EXTRA = {'co-mobili': ('得獎與推薦', [('mobili-01', 'CCMG Award 2013 手機遊戲 APP 大賽二獎：Bubba the Blowfish 與 Absolute Instant（A.i）'),
                                     ('mobili-02', 'Absolute Instant（A.i）登上 App Store 的 New and Noteworthy 與 What\'s Hot')])}
-LAB = ['forge', 'shmup']
+LAB = ['shmup', 'forge']
+# 作品頁標題下方的「玩成品」連結（公開、正式環境的網址）
+PLAY = {'shmup': ('玩絕境孤航', 'https://claude.ai/artifact/Hkj1ygx4MZ4sLcieT2Xm1e', '公開的成品頁，在瀏覽器直接玩，會另開分頁')}
 
 # 側欄順序＝上一頁／下一頁的順序
 SEQ = [('home', '作品總覽')]
@@ -281,13 +283,17 @@ def work_view(wid):
                 + ''.join(fig(*f) for f in figs[1:]) + '</div>')
     # 畫面少（6 張以內）的作品：列印時主畫面與其他畫面左右並排，整件作品不拆頁
     n = len(figs) - 1
+    play = ''
+    if wid in PLAY:
+        label, url, hint = PLAY[wid]
+        play = f'<p class="play"><a href="{url}" target="_blank" rel="noopener">{esc(label)}</a><span>{esc(hint)}</span></p>'
     if 1 <= n <= 6:
         media = f'<div class="wk-media few {"na" if n <= 4 else "nb"}">{fig(*figs[0], main=True)}<div class="wk-more">{more}</div></div>'
         more = ''
     else:
         media = fig(*figs[0], main=True)
     return (f'<section class="view wk" id="{wid}" data-title="{esc(name)}" data-co="{co}"><div class="wk-top"><p class="crumb">{crumb}</p>'
-            f'<h1>{esc(name)}</h1><p class="pg-lead">{t(line)}。</p>'
+            f'<h1>{esc(name)}</h1><p class="pg-lead">{t(line)}。</p>{play}'
             f'{star}{media}</div>{more}{pager(wid)}</section>')
 
 
@@ -337,7 +343,7 @@ HERO = ''.join([
     cab('pusher', 'pusher-cover', '捕魚推幣複合機台的整機模擬器', '程式開工前，機台已經能玩',
         [('作品', '捕魚 × 實體推幣複合機台'), ('公司', '現職街機公司'), ('角色', '算法與規格，AI 協作實作')]),
 ])
-WALL_IDS = ['platform', 'fire', 'tonight', 'fishing', 'acy', 'combo', 'wasabi', 'dragon', 'forge', 'shmup']
+WALL_IDS = ['platform', 'fire', 'tonight', 'fishing', 'acy', 'combo', 'wasabi', 'dragon', 'shmup', 'forge']
 
 
 def wall_meta(w):
@@ -389,7 +395,7 @@ ways = f'''<section class="view" id="ways" data-title="我怎麼用 AI 工作">
       <ul><li><h3>把需求說清楚</h3><p>規格書做成網頁版、用 GitHub 管理版本。程式、美術、主管看的是同一份，改了哪裡一查就知道。</p></li><li><h3>把規則想透徹</h3><p>規格寫完就做成模擬器，大量模擬驗算 RTP 和帳目，開工前先把問題找出來。</p></li><li><h3>審核 AI 的產出</h3><p>實作交給 Claude Code、Codex，概念圖、音樂音效交給生成工具；我負責看出哪裡不對、決定下一步要求什麼。</p></li></ul>
     </div>
     <h2 class="sub no-print">用這套方法做出來的</h2>
-    <div class="wall no-print">{"".join(card(w, W[w][1], W[w][0], W[w][2], wall_meta(w)) for w in ["pusher", "platform", "forge", "shmup"])}</div>
+    <div class="wall no-print">{"".join(card(w, W[w][1], W[w][0], W[w][2], wall_meta(w)) for w in ["pusher", "platform", "shmup", "forge"])}</div>
     {pager("ways")}
   </section>'''
 

@@ -125,6 +125,10 @@ h2.sub small { font-family: var(--f-body); font-weight: 400; font-size: .84rem; 
 .loop::after { content: ""; position: absolute; left: -6px; top: -9px; border-inline: 7px solid transparent; border-bottom: 10px solid var(--amber); }
 .role { margin: 12px 0 18px; font-size: .95rem; color: var(--slate); }
 .role b { margin-right: 12px; font-size: .9rem; color: var(--amber-ink); }
+/* 作品頁的「玩成品」連結：這一頁唯一的主按鈕 */
+.play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 0; font-size: .86rem; color: var(--slate); }
+.play a { padding: 9px 20px; background: var(--ink); color: #fff; font-size: 1rem; font-weight: 700; text-decoration: none; border-radius: 4px; box-shadow: inset 0 -3px 0 var(--amber); }
+.play a:hover { background: #24344f; }
 .shot { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .zoom { display: block; width: 100%; padding: 0; border: 0; background: var(--bezel); cursor: zoom-in; }
 .zoom.lite { background: #fff; }
@@ -281,4 +285,8 @@ figcaption { padding: 8px 12px 10px; font-size: .9rem; color: var(--slate); line
   .ways h3 { color: var(--ink); }
   .ways p { color: var(--slate); }
   .note { margin-top: 18px; }
+  .play { margin-top: 10px; }
+  .play a { padding: 0; background: none; box-shadow: none; color: var(--ink); font-size: .95rem; text-decoration: underline; }
+  .play a::after { content: "：" attr(href); font-weight: 400; }
+  .play span { display: none; }
 }
